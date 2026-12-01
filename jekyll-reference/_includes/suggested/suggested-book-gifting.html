@@ -1,0 +1,15 @@
+
+<div class="suggestedPost">
+<p class="suggested">Suggested</p>
+<div class="suggested-list">
+  {% assign sorted-posts = site.posts | where: "tags","book gifting" %}
+{% for post in sorted-posts limit: 50 %}
+<a href="{{ post.url }}">
+<img width="20%" src="/assets/{{ post.url | remove:'/' }}-thumb.jpg" loading="lazy" width="120" height="90" alt="Book Graphic">
+<strong>{{ post.title }}</strong>
+ <p>{{post.excerpt | truncate: 110 }}</p></a>
+ <br>
+{% endfor %}
+</div>
+ </div>
+ 
