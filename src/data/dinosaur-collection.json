@@ -1,0 +1,302 @@
+{
+  "slug": "dinosaur-collection",
+  "filename": "dinosaur-collection.html",
+  "navKey": "dinosaurs",
+  "type": "guide",
+  "guideType": "merchandise",
+  "category": "Original Merchandise Collection",
+  "disclosureHtml": "<strong>Original Collection Note:</strong> Every item in this guide is an original Science of Gifts Shop design. Use <em>Add to Cart</em> to preview the merchandise bag interface or <em>View Product</em> to open the dedicated shop product page.",
+  "head": {
+    "title": "Science of Gifts Original Dinosaur Collection — Merchandise Gift Guide",
+    "description": "A merchandise-only editorial gift guide showcasing seven original Science of Gifts dinosaur designs photographed in natural 3:4 portrait proportions, with Add to Cart, sizing selection, and View Product links.",
+    "ogTitle": "Science of Gifts Original Dinosaur Collection",
+    "ogDescription": "Seven original Science of Gifts dinosaur gifts across apparel, drinkware, bags, and stationery—presented in our universal editorial template.",
+    "ogImage": "./assets/dinosaur-gifts.jpg"
+  },
+  "header": {
+    "h1": "Original Dinosaur Gifts Collection",
+    "deck": "Seven original Science of Gifts designs—from subtly ironic apparel to fossil-patterned drinkware and desk essentials—photographed in natural 3:4 portrait framing.",
+    "authorName": "Dattaraj Pai",
+    "authorUrl": "https://www.scienceofgifts.com/about/",
+    "publishedDate": "May 10, 2026",
+    "publishedIso": "2026-05-10",
+    "heroSrc": "./assets/dinosaur-gifts.jpg",
+    "heroAlt": "Science of Gifts Original Dinosaur Collection"
+  },
+  "introParagraphs": [
+    "This merchandise-only edition uses the exact same universal editorial gift guide template as our hybrid and legacy affiliate guides—focusing solely on original Science of Gifts Shop pieces.",
+    "Every photograph below uses a natural 3:4 portrait aspect ratio rendered edge-to-edge without cropping or square letterboxing, paired with direct Add to Cart controls, size selection where apparel requires it, and View Product links to each dedicated shop page."
+  ],
+  "editorsPick": {
+    "anchorId": "merch-1",
+    "kicker": "Editor’s Pick",
+    "editionLabel": "Signature Original Design",
+    "rationale": "The 'Extinct. Still iconic!' Triceratops hoodie hits the rare sweet spot of dinosaur apparel: witty, understated, and wearable well beyond novelty gifting."
+  },
+  "quickPicks": {
+    "title": "Quick Picks from the Collection",
+    "intro": "Three reliable entry points across cozy wearables, daily coffee rituals, and student or remote-work gear.",
+    "items": [
+      {
+        "anchorId": "merch-1",
+        "label": "Best Apparel Pick",
+        "reason": "Unisex oversized fit with a subtle, slightly ironic Triceratops print."
+      },
+      {
+        "anchorId": "merch-2",
+        "label": "Best Under $20",
+        "reason": "Playful illustrated ceramic mug that fits effortlessly into a morning routine."
+      },
+      {
+        "anchorId": "merch-3",
+        "label": "Best Everyday Commuter Gift",
+        "reason": "Insulated fossil-skeleton tumbler with straw for workdays and study sessions."
+      }
+    ]
+  },
+  "recipients": [
+    { "id": "apparel", "label": "Apparel & Comfort" },
+    { "id": "drinkware", "label": "Coffee & Drinkware" },
+    { "id": "carry-study", "label": "Study & Everyday Carry" }
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "anchorId": "merch-1",
+      "title": "Dinosaur Oversized Hoodie",
+      "product_type": "merchandise",
+      "sku": "SOG-DINO-HOODIE",
+      "quick_view": true,
+      "imageSrc": "./assets/merch/dinosaur-hoodie-portrait.jpg",
+      "imageAlt": "Dinosaur Oversized Hoodie",
+      "productUrl": "https://shop.scienceofgifts.com/products/dinosaur-unisex-premium-oversized-hoodie",
+      "listingTitleRaw": "Dinosaur Unisex Premium Oversized Hoodie - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $49",
+      "variant_selector": {
+        "label": "Size",
+        "options": ["S", "M", "L", "XL"]
+      },
+      "specifications": [
+        { "label": "Fit", "value": "Unisex oversized" },
+        { "label": "Design", "value": "Triceratops skull graphic" }
+      ],
+      "recipients": ["apparel"],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "This oversized hoodie features a Triceratops print and the text “Extinct. Still iconic!” — a funny, slightly ironic dinosaur gift that feels wearable rather than gimmicky. A relaxed silhouette makes it easy to layer across seasons."
+        }
+      ],
+      "curatorNotes": {
+        "why": "It’s witty without trying too hard. The “Extinct. Still iconic!” line gives it personality, and the dinosaur graphic keeps it grounded. That mix of humor and simplicity tends to stick.",
+        "idealFor": "A friend or partner who likes dinosaurs but leans toward subtle, slightly ironic designs. Works for someone who enjoys low-key statement pieces."
+      }
+    },
+    {
+      "rank": 2,
+      "anchorId": "merch-2",
+      "title": "Dinosaur Daydream Mug",
+      "product_type": "merchandise",
+      "sku": "SOG-DINO-MUG",
+      "quick_view": true,
+      "imageSrc": "./assets/merch/dinosaur-mug-portrait.jpg",
+      "imageAlt": "Dinosaur Daydream Mug",
+      "productUrl": "https://shop.scienceofgifts.com/products/dinosaur-daydream-mug",
+      "listingTitleRaw": "Dinosaur Daydream Mug with Color Inside - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $19",
+      "recipients": ["drinkware"],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "This ceramic mug wraps playful dinosaur illustrations around a clean dark-handled silhouette, making it an easy daily companion for morning coffee or afternoon tea without cluttering a desk."
+        }
+      ],
+      "curatorNotes": {
+        "why": "It’s bright, easy, and actually useful. Mugs tend to become part of someone’s daily rhythm, and the playful dinosaur pattern gives it just enough character to feel chosen.",
+        "idealFor": "A coworker, friend, or anyone who starts their day with coffee or tea. Good for someone who enjoys lighter, more colorful designs."
+      }
+    },
+    {
+      "rank": 3,
+      "anchorId": "merch-3",
+      "title": "Fossil Pattern Tumbler",
+      "product_type": "merchandise",
+      "sku": "SOG-DINO-TUMBLER",
+      "quick_view": true,
+      "imageSrc": "./assets/merch/dinosaur-tumbler-portrait.jpg",
+      "imageAlt": "Fossil Pattern Tumbler",
+      "productUrl": "https://shop.scienceofgifts.com/products/fossil-pattern-tumbler",
+      "listingTitleRaw": "Fossil Pattern Tumbler With Straw - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $29",
+      "recipients": ["drinkware", "carry-study"],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "Featuring detailed multi-colored dinosaur fossil skeletons and a reusable metal straw, this slim tumbler leans closer to natural history illustration than juvenile novelty drinkware."
+        }
+      ],
+      "curatorNotes": {
+        "why": "It’s practical first, which already helps. The dinosaur skeleton pattern adds interest without turning it into a novelty item. Useful, but still a bit distinctive.",
+        "idealFor": "A friend, student, or coworker who carries drinks through the day. Especially someone who prefers subtle, slightly nerdy designs."
+      }
+    },
+    {
+      "rank": 4,
+      "anchorId": "merch-4",
+      "title": "Dinosaur Backpack",
+      "product_type": "merchandise",
+      "sku": "SOG-DINO-BACKPACK",
+      "quick_view": true,
+      "imageSrc": "./assets/merch/dinosaur-backpack-portrait.jpg",
+      "imageAlt": "Dinosaur Backpack",
+      "productUrl": "https://shop.scienceofgifts.com/products/dinosaur-everyday-backpack",
+      "listingTitleRaw": "Dinosaur Pattern Everyday Premium Backpack - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $59",
+      "recipients": ["carry-study"],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "A slate-green everyday backpack patterned with charming prehistoric silhouettes, built with full zip compartments and side pockets for commuting, campus days, or weekend carry."
+        }
+      ],
+      "curatorNotes": {
+        "why": "A daily-use carryall that turns a recipient’s favorite theme into something functional rather than shelf clutter.",
+        "idealFor": "Students, commuters, and travelers who appreciate an expressive pattern in a genuinely practical everyday pack."
+      }
+    },
+    {
+      "rank": 5,
+      "anchorId": "merch-5",
+      "title": "Dinosaur Themed Cardigan",
+      "product_type": "merchandise",
+      "sku": "SOG-DINO-CARDIGAN",
+      "quick_view": true,
+      "imageSrc": "./assets/merch/dinosaur-cardigan-portrait.jpg",
+      "imageAlt": "Dinosaur Themed Cardigan",
+      "productUrl": "https://shop.scienceofgifts.com/products/dinosaur-themed-knitted-cardigan",
+      "listingTitleRaw": "Dinosaur Themed Knitted Cardigan Without Pocket - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $49",
+      "variant_selector": {
+        "label": "Size",
+        "options": ["S", "M", "L", "XL"]
+      },
+      "recipients": ["apparel"],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "A soft knit cardigan woven with muted prehistoric motifs in slate blue and heather grey—subtle enough to read as a classic patterned sweater from across the room and delightful up close."
+        }
+      ],
+      "curatorNotes": {
+        "why": "It’s soft, wearable, and a little unexpected. The dinosaur pattern is subtle enough to blend in, which makes it more likely to be worn often. That balance usually makes a gift stick.",
+        "idealFor": "A friend or partner who likes quiet, slightly playful details in what they wear. Also works for someone who wouldn’t normally go for obvious themed clothing."
+      }
+    },
+    {
+      "rank": 6,
+      "anchorId": "merch-6",
+      "title": "Prehistoric Notes Notebook",
+      "product_type": "merchandise",
+      "sku": "SOG-DINO-NOTEBOOK",
+      "quick_view": true,
+      "imageSrc": "./assets/merch/dinosaur-notebook-portrait.jpg",
+      "imageAlt": "Prehistoric Notes Notebook",
+      "productUrl": "https://shop.scienceofgifts.com/products/prehistoric-notes-notebook",
+      "listingTitleRaw": "Prehistoric Notes Spiral Notebook | Dinosaur Gifts - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $19",
+      "recipients": ["carry-study"],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "Styled like an archival zooarchaeology field plate with numbered dinosaur skeletons on a deep charcoal cover, this spiral notebook brings a museum-catalogue sensibility to everyday note-taking."
+        }
+      ],
+      "curatorNotes": {
+        "why": "It’s practical, but it also feels a bit niche. The skeletal dinosaur layout gives it a quiet identity, which makes it more memorable than a plain notebook.",
+        "idealFor": "A student, writer, or anyone who likes to keep notes. Especially someone who leans toward subtle, science-leaning designs."
+      }
+    },
+    {
+      "rank": 7,
+      "anchorId": "merch-7",
+      "title": "Neon Themed Laptop Sleeve",
+      "product_type": "merchandise",
+      "sku": "SOG-DINO-SLEEVE",
+      "quick_view": true,
+      "imageSrc": "./assets/merch/dinosaur-laptop-sleeve-portrait.jpg",
+      "imageAlt": "Neon Themed Laptop Sleeve",
+      "productUrl": "https://shop.scienceofgifts.com/products/neon-dinosaur-laptop-sleeve",
+      "listingTitleRaw": "Neon Dinosaur Pattern Laptop Sleeve - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $29",
+      "recipients": ["carry-study"],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "Set against a clean matte black base, vivid neon-line dinosaur illustrations give everyday laptop protection an unmistakable graphic presence without feeling cluttered."
+        }
+      ],
+      "curatorNotes": {
+        "why": "It takes something purely functional and gives it a bit of character. The neon dinosaur pattern stands out without feeling loud in the wrong way. Practical, but not forgettable.",
+        "idealFor": "A student or remote worker who carries their laptop around. Good for a friend or casual acquaintance who likes clean designs with a bit of edge."
+      }
+    }
+  ],
+  "buyersGuide": {
+    "id": "buyers-guide",
+    "title": "Choosing from the Original Dinosaur Collection",
+    "introHtml": "A brief editorial guide to sizing, motif tone, and everyday fit across our seven original designs.",
+    "sections": [
+      {
+        "title": "Subtle Museum Graphics vs. Playful Color",
+        "body": "Notice the two visual registers across the collection: the Oversized Hoodie, Fossil Pattern Tumbler, Cardigan, and Prehistoric Notes Notebook lean into restrained, science-inspired palettes that work naturally in adult wardrobes and offices. The Daydream Mug, Backpack, and Neon Laptop Sleeve introduce brighter graphic contrast for recipients who enjoy expressive color."
+      },
+      {
+        "title": "Sizing Apparel Gifts with Confidence",
+        "body": "The Dinosaur Oversized Hoodie is cut with a relaxed unisex drape—stick to their usual size for an intentional oversized fit, or size down once for a closer silhouette. For the knitted cardigan, choosing their everyday sweater size leaves comfortable room for layering over a shirt."
+      },
+      {
+        "title": "Pairing Two Pieces Under $50",
+        "body": "For a cohesive gift set without guessing apparel sizing, pair the Prehistoric Notes Notebook ($19) with either the Fossil Pattern Tumbler ($29) or the Dinosaur Daydream Mug ($19)—combining two complementary desk staples that arrive ready for immediate daily use."
+      }
+    ],
+    "tables": []
+  },
+  "authorBio": {
+    "name": "Dattaraj Pai",
+    "url": "https://www.scienceofgifts.com/about/",
+    "imageSrc": "./assets/dattaraj.jpg",
+    "paragraphs": [
+      "I'm the founder of Science of Gifts, a website dedicated to helping people find meaningful and thoughtful gifts. With years of experience researching the psychology of gift-giving, I explore how gifts communicate emotions, strengthen relationships, and create lasting memories."
+    ]
+  },
+  "newsletter": {
+    "title": "Get Better Gift Ideas Every Week",
+    "description": "Receive curated gift guides, original shop releases, and thoughtful gifting essays—no clutter or hype."
+  },
+  "related": {
+    "title": "Continue Exploring",
+    "items": [
+      {
+        "href": "./paris-themed-gifts.html",
+        "imageSrc": "./assets/paris-themed-gifts.jpg",
+        "imageAlt": "Paris themed gifts",
+        "title": "Unique Gifts for Paris Lovers (Hybrid Guide)",
+        "excerpt": "26 picks pairing original Science of Gifts merchandise with curated affiliate books, decor, and jewelry."
+      },
+      {
+        "href": "./gifts-for-mechanics.html",
+        "imageSrc": "./assets/gifts-for-mechanics.jpg",
+        "imageAlt": "Gifts for mechanics",
+        "title": "Unique Gifts for Mechanics (Legacy Affiliate Guide)",
+        "excerpt": "19 straightforward affiliate recommendations rendered with all optional modules omitted cleanly."
+      },
+      {
+        "href": "./dinosaur-gifts.html",
+        "imageSrc": "./assets/dinosaur-gifts.jpg",
+        "imageAlt": "Dinosaur gifts",
+        "title": "10 Dinosaur Gifts (Full Guide)",
+        "excerpt": "The complete dinosaur gift guide combining original shop designs with fossil specimens and museum books."
+      }
+    ]
+  }
+}

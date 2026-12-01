@@ -1,0 +1,76 @@
+{
+  "paris-themed-gifts:H1": {
+    "quick_view": true,
+    "buying_considerations": [
+      "Bold watercolor palette — best suited to artistic tastes rather than strict minimalists."
+    ],
+    "similar_products": [
+      {
+        "title": "Traveler Themed Crossbody Bag",
+        "note": "Hands-free everyday carry with a Parisian Eiffel Tower motif.",
+        "image": "./assets/merch/paris-crossbody-portrait.jpg",
+        "image_alt": "Crossbody Bag",
+        "url": "#pick-5",
+        "retailer": "Science of Gifts Shop",
+        "price": 49,
+        "currency": "USD",
+        "is_internal": true
+      },
+      {
+        "title": "Eiffel Tower Laptop Sleeve",
+        "note": "Lighter watercolor everyday accessory for students and commuters.",
+        "image": "./assets/merch/paris-laptop-sleeve-landscape.jpg",
+        "image_alt": "Unique Paris Laptop",
+        "url": "#pick-7",
+        "retailer": "Science of Gifts Shop",
+        "price": 28,
+        "currency": "USD",
+        "is_internal": true
+      }
+    ]
+  },
+  "paris-themed-gifts:pick-6": {
+    "quick_view": true,
+    "specifications": [
+      { "label": "Author", "value": "Nichole Robertson" },
+      { "label": "Format", "value": "Hardcover" },
+      { "label": "Length", "value": "150 pages" }
+    ],
+    "similar_products": [
+      {
+        "title": "Streets of Paris",
+        "note": "Street and travel photography by more than forty photographers.",
+        "image": "./assets/streets-of-paris.jpg",
+        "image_alt": "Streets of Paris Photobook",
+        "url": "#pick-3",
+        "retailer": "Amazon",
+        "is_internal": true
+      },
+      {
+        "title": "The Little(r) Museums of Paris",
+        "note": "Illustrated guide to smaller, lesser-known museums across the city.",
+        "image": "./assets/little-museums-of-paris.jpg",
+        "image_alt": "The Little Museums of Paris",
+        "url": "#pick-13",
+        "retailer": "Amazon",
+        "is_internal": true
+      }
+    ]
+  },
+  "paris-themed-gifts:pick-25": {
+    "quick_view": true,
+    "variations": [
+      { "label": "Finish", "options": ["Gold", "Silver"] }
+    ],
+    "buying_considerations": [
+      "Higher price point — well suited to anniversaries or milestone gifting occasions."
+    ]
+  },
+  "dinosaur-gifts:H1": {
+    "quick_view": true,
+    "specifications": [
+      { "label": "Fit", "value": "Unisex oversized" },
+      { "label": "Design", "value": "Triceratops graphic" }
+    ]
+  }
+}

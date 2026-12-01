@@ -1,0 +1,248 @@
+{
+  "slug": "product-components",
+  "filename": "product-components.html",
+  "type": "guide",
+  "navKey": "components",
+  "category": "Editorial Pattern Specimen",
+  "isSpecimen": true,
+  "head": {
+    "title": "Product Information & Purchasing Components — Science of Gifts",
+    "description": "Data-driven editorial pattern specimen demonstrating multi-retailer Where to Buy rows, currencies, Check price states, specifications, variations, buying considerations, availability, similar alternatives, and Quick View.",
+    "ogTitle": "Product Information & Purchasing Components — Science of Gifts",
+    "ogDescription": "Editorial pattern specimen demonstrating optional product purchasing and specification components."
+  },
+  "header": {
+    "h1": "Product Components & Purchasing States",
+    "deck": "An editorial specimen demonstrating optional, data-driven product modules—multi-retailer Where to Buy rows, currencies, Check price fallbacks, specifications, variations, buying considerations, availability, similar alternatives, and Quick View—using clearly marked placeholder entries.",
+    "authorName": "Dattaraj Pai",
+    "authorUrl": "https://www.scienceofgifts.com/about/",
+    "publishedIso": "2026-05-08T00:00:00+05:30",
+    "publishedDate": "May 8, 2026",
+    "updatedIso": "",
+    "updatedDate": "",
+    "heroSrc": "./assets/paris-themed-gifts.jpg",
+    "heroAlt": "Science of Gifts editorial product pattern specimen"
+  },
+  "disclosureHtml": "<strong>Pattern Specimen Notice:</strong> The four entries below demonstrate optional template states using clearly labeled sample retailer rows, placeholder currencies, and availability statuses. No live third-party store prices, stock counts, or destinations are fabricated; live guides retain strictly verified links and disclosures.",
+  "quote": null,
+  "introParagraphs": [
+    "Every optional product module below is strictly data-driven: when a field is omitted from YAML front matter, JSON data, or a Sanity document, the corresponding section is not rendered at all and leaves zero empty spacing.",
+    "Compare State 01 (multi-retailer Where to Buy ledger for the <em>same product</em> alongside a clearly separated Similar Alternatives shelf of <em>different products</em>) with State 02 (single retailer with verified price), State 03 (single retailer using Check price), and State 04 (unavailable listing with fallback alternatives)."
+  ],
+  "items": [
+    {
+      "rank": 1,
+      "anchorId": "state-multi-retailer",
+      "title": "State 01: Multi-Retailer Where to Buy, Currencies, Full Details & Quick View",
+      "productUrl": "#specimen-retailer-primary",
+      "rel": "",
+      "imageSrc": "./assets/streets-of-paris.jpg",
+      "imageAlt": "Hardcover photography book sample illustration",
+      "listingTitleRaw": "Sample Hardcover Photography Monograph (Multi-Retailer Schema State)",
+      "buyButtonRaw": "",
+      "quick_view": true,
+      "retailers": [
+        {
+          "name": "Example Publisher Direct",
+          "url": "#specimen-offer-direct",
+          "price": 48,
+          "currency": "USD",
+          "availability": "in_stock",
+          "note": "Official Store",
+          "rel": "",
+          "is_placeholder": true
+        },
+        {
+          "name": "Example UK Bookseller",
+          "url": "#specimen-offer-uk",
+          "price": 39,
+          "currency": "GBP",
+          "availability": "limited",
+          "availability_note": "Low stock",
+          "note": "UK Edition",
+          "affiliate": true,
+          "is_placeholder": true
+        },
+        {
+          "name": "Example European Retailer",
+          "url": "#specimen-offer-eu",
+          "price": 44.5,
+          "currency": "EUR",
+          "availability": "in_stock",
+          "note": "EU Dispatch",
+          "affiliate": true,
+          "is_placeholder": true
+        },
+        {
+          "name": "Example Marketplace",
+          "url": "#specimen-offer-marketplace",
+          "price": null,
+          "currency": "USD",
+          "availability": "check_availability",
+          "affiliate": true,
+          "is_placeholder": true
+        }
+      ],
+      "specifications": [
+        { "label": "Format", "value": "Hardcover monograph" },
+        { "label": "Print Stock", "value": "Matte archival paper" },
+        { "label": "Dimensions", "value": "24 × 30 cm" },
+        { "label": "Language", "value": "English" }
+      ],
+      "variations": [
+        { "label": "Edition", "options": ["Standard Hardcover", "Linen Slipcase"] },
+        { "label": "Gift Wrap", "options": ["Unwrapped", "Archival Kraft Sleeve"] }
+      ],
+      "buying_considerations": [
+        "Coffee-table format is substantial in weight — better gifted in person than packed in carry-on luggage.",
+        "When verified retailer pricing is unavailable (row 4), the row cleanly shifts to a Check price link without guessing an amount."
+      ],
+      "curatorNotes": {
+        "why": "Demonstrates how multiple retailers selling the exact same product appear in one compact Where to Buy ledger directly inside the purchase zone, keeping the editorial description calm and uncluttered.",
+        "idealFor": "Templates where a single curated item is carried by an official storefront alongside regional or affiliate retailers in multiple currencies."
+      },
+      "similar_products": [
+        {
+          "title": "Paris in Color by Nichole Robertson",
+          "note": "Different product — color-organized photographic collection with a smaller bedside format.",
+          "image": "./assets/paris-in-color.jpg",
+          "image_alt": "Paris in Color",
+          "url": "./paris-themed-gifts.html#pick-6",
+          "retailer": "Amazon",
+          "is_internal": true,
+          "action_label": "View in Paris Guide"
+        },
+        {
+          "title": "The Little(r) Museums of Paris",
+          "note": "Different product — illustrated pocket guide focused on lesser-known Parisian museums.",
+          "image": "./assets/little-museums-of-paris.jpg",
+          "image_alt": "The Little Museums of Paris",
+          "url": "./paris-themed-gifts.html#pick-13",
+          "retailer": "Amazon",
+          "is_internal": true,
+          "action_label": "View in Paris Guide"
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "When more than one retailer carries the same item, the single purchase button automatically expands into a compact <strong>Where to Buy</strong> ledger. Each row aligns retailer context, optional availability text, tabular multi-currency pricing, and an explicit action link—keeping only the primary offer in solid navy."
+        },
+        {
+          "type": "p",
+          "html": "Optional specifications, variations, and buying considerations sit cleanly above Curator’s Notes, while <strong>Similar Alternatives</strong> (different products entirely) sit in a separate shelf below with their own photographs and rationale."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "anchorId": "state-single-verified",
+      "title": "State 02: Single Retailer with Verified Price (Minimal Default)",
+      "productUrl": "https://shop.scienceofgifts.com/products/paris-watercolor-art-backpack",
+      "rel": "",
+      "imageSrc": "./assets/paris-themed-watercolor-backpack.jpg",
+      "imageAlt": "Paris Backpack",
+      "listingTitleRaw": "Paris Themed Watercolor Style Backpack - Scienceofgifts.com",
+      "buyButtonRaw": "View on Shop | $44",
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "When only one retailer is supplied and all optional extension fields (specifications, variations, buying considerations, availability, Quick View, and similar alternatives) are omitted, the component renders the exact existing single-button editorial layout with zero empty wrappers or extra vertical space."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "anchorId": "state-single-check-price",
+      "title": "State 03: Single Retailer Without Verified Price (Check Price) & Quick View",
+      "productUrl": "https://www.amazon.com/Streets-Paris-MENDO/dp/396171147X/?tag=scienceofgift-20",
+      "rel": "nofollow sponsored",
+      "imageSrc": "./assets/eiffel-tower-bookends.jpg",
+      "imageAlt": "Eiffel Tower metal bookends",
+      "listingTitleRaw": "Sample Single-Retailer Affiliate Listing Without Verified Price - Amazon.com",
+      "buyButtonRaw": "View on Amazon",
+      "availability": {
+        "status": "check_availability",
+        "note": "Retailer pricing updates frequently"
+      },
+      "quick_view": true,
+      "buying_considerations": [
+        "Preserves rel=\"nofollow sponsored noopener\" while displaying an honest Check price action whenever a verified price is not present."
+      ],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "For affiliate listings whose prices fluctuate or have not been verified in front matter, omitting the price automatically converts the single purchase CTA into a clear <strong>Check price</strong> button rather than showing stale or invented numbers."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "anchorId": "state-unavailable-fallback",
+      "title": "State 04: Unavailable Primary Listing with Similar Alternative Products",
+      "productUrl": "#specimen-unavailable",
+      "rel": "",
+      "imageSrc": "./assets/paris-themed-tumbler.jpg",
+      "imageAlt": "Paris themed tumbler",
+      "listingTitleRaw": "Sample Out-of-Stock Edition (Unavailable Fallback State)",
+      "buyButtonRaw": "",
+      "quick_view": true,
+      "retailers": [
+        {
+          "name": "Example Seasonal Store",
+          "url": "#specimen-unavailable-check",
+          "price": null,
+          "currency": "USD",
+          "availability": "unavailable",
+          "availability_note": "Currently out of stock at primary retailer",
+          "is_placeholder": true
+        }
+      ],
+      "similar_products": [
+        {
+          "title": "Artistic Eiffel Tower Themed Mug",
+          "note": "Available daily-use ceramic alternative in the Paris guide.",
+          "image": "./assets/paris-coffee-mug.png",
+          "image_alt": "Eiffel Tower Coffee Mug",
+          "url": "./paris-themed-gifts.html#pick-4",
+          "retailer": "Science of Gifts Shop",
+          "price": 19,
+          "currency": "USD",
+          "is_internal": true,
+          "action_label": "View in Paris Guide"
+        },
+        {
+          "title": "Fossil Pattern Tumbler",
+          "note": "Similar insulated tumbler format with straw in the Dinosaur guide.",
+          "image": "./assets/dinosaur-tumbler.jpg",
+          "image_alt": "Fossil Pattern Tumbler",
+          "url": "./dinosaur-gifts.html#pick-3",
+          "retailer": "Science of Gifts Shop",
+          "price": 29,
+          "currency": "USD",
+          "is_internal": true,
+          "action_label": "View in Dinosaur Guide"
+        }
+      ],
+      "bodyBlocks": [
+        {
+          "type": "p",
+          "html": "When a primary item goes temporarily out of stock or out of print, setting <code>availability: unavailable</code> softens the primary button to a restrained status action while elevating <strong>Similar Alternatives</strong> directly below so the reader still finds an in-stock match."
+        }
+      ]
+    }
+  ],
+  "authorBio": {
+    "imageSrc": "./assets/dattaraj.jpg",
+    "name": "Dattaraj Pai",
+    "url": "https://www.scienceofgifts.com/about/",
+    "paragraphs": [
+      "I'm the founder of Science of Gifts, a website dedicated to helping people find meaningful and thoughtful gifts. With years of experience researching the psychology of gift-giving, I explore how gifts communicate emotions, strengthen relationships, and create lasting memories."
+    ]
+  },
+  "newsletter": {
+    "title": "Sign up to become a better gifter",
+    "description": "Get expert gift ideas, exclusive deals, and thoughtful gifting tips delivered weekly to your inbox."
+  },
+  "related": null
+}

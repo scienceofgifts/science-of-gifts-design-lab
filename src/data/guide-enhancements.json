@@ -1,0 +1,186 @@
+{
+  "paris-themed-gifts": {
+    "guideType": "hybrid",
+    "formatLabel": "Hybrid Guide · Original Merchandise & Affiliate Picks",
+    "editorsPick": {
+      "anchorId": "H1",
+      "kicker": "Editor’s Pick",
+      "editionLabel": "Best Overall Everyday Gift",
+      "rationale": "Combines original watercolor Eiffel Tower artwork with genuine daily utility—standing apart from novelty souvenirs by fitting straight into a commuter’s or traveler’s regular rotation."
+    },
+    "quickPicks": {
+      "title": "Quick Picks at a Glance",
+      "intro": "Four standout recommendations across everyday carry, photography books, and under-$20 daily rituals—mixing Science of Gifts original merchandise with curated affiliate finds.",
+      "items": [
+        {
+          "anchorId": "H1",
+          "label": "Best Everyday Carry",
+          "reason": "Expressive Paris watercolor design in a practical daily backpack."
+        },
+        {
+          "anchorId": "pick-3",
+          "label": "Best Photography Book",
+          "reason": "Forty-plus photographers capturing lived-in Parisian streets beyond postcard clichés."
+        },
+        {
+          "anchorId": "pick-4",
+          "label": "Best Under $20",
+          "reason": "Cobalt watercolor skyline mug that turns morning coffee into a quiet Parisian ritual."
+        },
+        {
+          "anchorId": "pick-6",
+          "label": "Best Coffee-Table Edition",
+          "reason": "150 pages of Nichole Robertson’s color-organized vignettes of Parisian life."
+        }
+      ]
+    },
+    "recipients": [
+      { "id": "commuters", "label": "Commuters & Travelers" },
+      { "id": "readers", "label": "Readers & Francophiles" },
+      { "id": "home-desk", "label": "Home & Desk" },
+      { "id": "food-wine", "label": "Food & Entertaining" },
+      { "id": "keepsakes", "label": "Style & Keepsakes" }
+    ],
+    "buyersGuideSections": [
+      {
+        "title": "Match the Medium to How They Experience Paris",
+        "body": "Some recipients love Paris through its visual architecture and street photography; others connect with it through cooking, language, or daily routines. Pairing the gift format with an existing habit—a commuter’s laptop sleeve or insulated tumbler, a home cook’s Parisian recipe volume, or a reader’s illustrated museum guide—keeps the theme grounded in real use."
+      },
+      {
+        "title": "Choosing Between Original Merchandise and Curated Books",
+        "body": "Original Science of Gifts merchandise works best when you want distinctive, artist-led illustrations on practical everyday items like bags, drinkware, and apparel. Curated hardcover books and craft pieces from Amazon or Etsy shine when the recipient already owns plenty of personal accessories and appreciates deeper cultural immersion."
+      },
+      {
+        "title": "Budgeting Without Defaulting to Souvenirs",
+        "body": "Thoughtful Parisian gifts do not require luxury-house pricing. Under $30, an artistic ceramic mug, scented candle, or well-edited pocket guide carries far more staying power than a larger generic trinket. Reserve higher-budget keepsakes—such as fine charms or wearable statement pieces—for milestone birthdays and anniversaries."
+      }
+    ],
+    "itemOverrides": {
+      "H1": {
+        "imageSrc": "./assets/merch/paris-backpack-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["commuters", "keepsakes"]
+      },
+      "pick-2": {
+        "imageSrc": "./assets/merch/paris-tumbler-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["commuters", "home-desk"]
+      },
+      "pick-3": {
+        "quick_view": true,
+        "recipients": ["readers"]
+      },
+      "pick-4": {
+        "imageSrc": "./assets/merch/paris-mug-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["home-desk", "food-wine"]
+      },
+      "pick-5": {
+        "imageSrc": "./assets/merch/paris-crossbody-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["commuters", "keepsakes"]
+      },
+      "pick-6": {
+        "recipients": ["readers", "home-desk"]
+      },
+      "pick-7": {
+        "imageSrc": "./assets/merch/paris-laptop-sleeve-landscape.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["commuters", "home-desk"]
+      },
+      "pick-8": { "recipients": ["home-desk", "keepsakes"] },
+      "pick-9": { "recipients": ["food-wine", "readers"] },
+      "pick-10": { "recipients": ["keepsakes"] },
+      "pick-11": {
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["home-desk"]
+      },
+      "pick-12": {
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["commuters"]
+      },
+      "pick-13": { "recipients": ["readers"] },
+      "pick-14": {
+        "product_type": "merchandise",
+        "quick_view": true,
+        "recipients": ["home-desk"]
+      },
+      "pick-15": { "recipients": ["home-desk", "readers"] },
+      "pick-16": { "recipients": ["readers", "home-desk"] },
+      "pick-17": { "recipients": ["food-wine", "readers"] },
+      "pick-18": { "recipients": ["readers", "home-desk"] },
+      "pick-19": { "recipients": ["food-wine", "readers"] },
+      "pick-20": {
+        "imageSrc": "./assets/merch/paris-hoodie-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "variant_selector": {
+          "label": "Size",
+          "options": ["S", "M", "L", "XL"]
+        },
+        "recipients": ["keepsakes", "commuters"]
+      },
+      "pick-21": { "recipients": ["food-wine", "home-desk"] },
+      "pick-22": { "recipients": ["readers", "home-desk"] },
+      "pick-23": { "recipients": ["readers"] },
+      "pick-24": { "recipients": ["keepsakes", "home-desk"] },
+      "pick-25": { "recipients": ["keepsakes"] },
+      "pick-26": { "recipients": ["readers"] }
+    }
+  },
+  "dinosaur-gifts": {
+    "guideType": "hybrid",
+    "itemOverrides": {
+      "H1": {
+        "imageSrc": "./assets/merch/dinosaur-hoodie-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "variant_selector": {
+          "label": "Size",
+          "options": ["S", "M", "L", "XL"]
+        }
+      },
+      "pick-2": {
+        "imageSrc": "./assets/merch/dinosaur-mug-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true
+      },
+      "pick-3": {
+        "imageSrc": "./assets/merch/dinosaur-tumbler-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true
+      },
+      "pick-4": {
+        "imageSrc": "./assets/merch/dinosaur-backpack-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true
+      },
+      "pick-5": {
+        "imageSrc": "./assets/merch/dinosaur-cardigan-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true,
+        "variant_selector": {
+          "label": "Size",
+          "options": ["S", "M", "L", "XL"]
+        }
+      },
+      "pick-8": {
+        "imageSrc": "./assets/merch/dinosaur-notebook-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true
+      },
+      "pick-10": {
+        "imageSrc": "./assets/merch/dinosaur-laptop-sleeve-portrait.jpg",
+        "product_type": "merchandise",
+        "quick_view": true
+      }
+    }
+  }
+}

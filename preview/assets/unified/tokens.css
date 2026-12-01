@@ -1,0 +1,96 @@
+/* ==========================================================================
+ * Science of Gifts — Centralized Editorial Design Tokens
+ * Designed for direct portability to Jekyll Liquid + static CSS.
+ * ========================================================================== */
+
+:root {
+  /* Typography Families (2 + 1 rule: Fraunces display, Plus Jakarta Sans body, mono indices) */
+  --sog-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sog-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sog-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Typographic Scale (calm editorial cadence, deliberate restraint) */
+  --sog-size-display: clamp(2.125rem, 3.8vw, 3.125rem);
+  --sog-size-h1: clamp(1.95rem, 3.2vw, 2.75rem);
+  --sog-size-h2: clamp(1.45rem, 2vw, 1.8rem);
+  --sog-size-pick-title: clamp(1.22rem, 1.55vw, 1.45rem);
+  --sog-size-h3: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  --sog-size-deck: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  --sog-size-body: 1.03125rem;
+  --sog-size-essay: 1.09375rem;
+  --sog-size-note: 0.90625rem;
+  --sog-size-meta: 0.8125rem;
+  --sog-size-kicker: 0.72rem;
+
+  /* Weights & Line Heights */
+  --sog-weight-display: 450;
+  --sog-weight-heading: 500;
+  --sog-weight-semibold: 600;
+  --sog-weight-medium: 500;
+  --sog-weight-body: 400;
+
+  --sog-leading-display: 1.12;
+  --sog-leading-heading: 1.22;
+  --sog-leading-deck: 1.62;
+  --sog-leading-body: 1.74;
+  --sog-leading-essay: 1.82;
+  --sog-leading-note: 1.64;
+  --sog-leading-meta: 1.5;
+
+  --sog-tracking-display: -0.022em;
+  --sog-tracking-heading: -0.014em;
+  --sog-tracking-kicker: 0.09em;
+
+  /* Archival Warm Paper Palette (60% warm paper, 30% structural stone, 10% deep navy accent) */
+  --sog-canvas: #FAF8F4;
+  --sog-paper: #FFFFFF;
+  --sog-surface-warm: #F3EFE7;
+  --sog-surface-plate: #F4F1EA;
+  --sog-surface-hover: #ECE7DC;
+
+  --sog-ink-strong: #1C1B18;
+  --sog-ink-body: #2B2925;
+  --sog-ink-secondary: #545047;
+  --sog-ink-muted: #6B675E;
+
+  --sog-rule: #E4DFD5;
+  --sog-rule-strong: #CCC5B8;
+
+  /* Brand & Semantic Accents (restrained, high-contrast) */
+  --sog-navy: #1B3D5F;
+  --sog-navy-hover: #132C46;
+  --sog-navy-tint: #EDF2F7;
+  --sog-link: #224C75;
+  --sog-link-hover: #143250;
+
+  --sog-sage-ink: #1D4D3E;
+  --sog-sage-bg: #ECF3EF;
+  --sog-sage-rule: #C5DDD1;
+
+  --sog-rust-ink: #843627;
+  --sog-rust-bg: #F8EFECE6;
+  --sog-rust-rule: #E3C9C2;
+
+  --sog-ochre-bg: #F6F0E2;
+  --sog-ochre-rule: #DFD2B8;
+
+  /* Structural Geometry (restrained editorial corners, zero bubble bloat) */
+  --sog-radius-xs: 2px;
+  --sog-radius-sm: 4px;
+  --sog-radius-md: 6px;
+  --sog-radius-lg: 8px;
+
+  /* Layout Rhythm & Measure */
+  --sog-max-site: 1240px;
+  --sog-max-editorial: 1060px;
+  --sog-measure-guide: 44rem;
+  --sog-measure-essay: 41.5rem;
+  --sog-rail-width: 248px;
+  --sog-header-h-desktop: 68px;
+  --sog-header-h-mobile: 58px;
+
+  /* Motion */
+  --sog-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sog-duration-fast: 150ms;
+  --sog-duration-med: 220ms;
+}

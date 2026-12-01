@@ -1,1 +1,12 @@
-{"name":"science-of-gifts-design-lab","private":true,"type":"module","scripts":{"dev":"node preview-server.mjs","start":"node preview-server.mjs"}}
+{
+  "name": "science-of-gifts-design-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node preview-server.mjs",
+    "start": "node preview-server.mjs",
+    "build": "node src/templates/render-pages.mjs",
+    "lint": "node scripts/verify-site.mjs",
+    "test": "node --test tests/editorial-utils.test.mjs"
+  }
+}
