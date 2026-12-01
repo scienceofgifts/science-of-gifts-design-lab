@@ -162,11 +162,6 @@ function renderHeader(activeKey, showProgress = false) {
         <span class="saved-label">Saved</span>
         <span class="saved-count" data-saved-count data-empty="true">(0)</span>
       </button>
-      <button type="button" class="icon-btn" data-open="cart" aria-label="Shopping bag (0)">
-        ${ICONS.bag}
-        <span class="saved-label">Bag</span>
-        <span class="saved-count" data-cart-count data-empty="true">(0)</span>
-      </button>
       <a class="header-cta" href="./index.html#guides">Browse Guides</a>
       <button type="button" class="icon-btn mobile-only" data-open="menu" aria-label="Open menu">
         ${ICONS.menu}
@@ -289,28 +284,6 @@ function renderDialogs(activeKey) {
   </div>
 </dialog>
 
-<dialog class="modal drawer" id="cart" aria-labelledby="cart-title">
-  <div class="drawer-shell">
-    <header class="drawer-header">
-      <div>
-        <span class="drawer-kicker" data-cart-summary>Science of Gifts Original Merchandise · 0 items</span>
-        <h2 id="cart-title">Your Bag</h2>
-      </div>
-      <button type="button" class="icon-btn" data-close aria-label="Close shopping bag">${ICONS.close}</button>
-    </header>
-    <div class="drawer-body" data-cart-list></div>
-    <footer class="drawer-footer">
-      <div class="drawer-footer-meta">
-        <span data-cart-subtotal>Subtotal: $0</span>
-      </div>
-      <div class="drawer-footer-actions">
-        <button type="button" class="drawer-clear-btn" data-cart-clear hidden>Clear bag</button>
-        <button type="button" class="btn-editorial-primary" data-close>Continue browsing</button>
-      </div>
-    </footer>
-  </div>
-</dialog>
-
 <dialog class="modal quickview-modal" id="quickview" aria-labelledby="quickview-title">
   <div class="quickview-shell">
     <header class="quickview-header">
@@ -366,10 +339,29 @@ function renderAvailabilityInline(availability) {
   return `<span class="availability-text availability-text--${escapeAttr(availability.tone)}">${escapeAttr(availability.label)}${detail}</span>`;
 }
 
-function renderPurchaseRegion(offers, listingTitle, productAvailability) {
+function renderPriceDetailsMeta(amazonMeta, isDemoPrice, detailsId) {
+  if (amazonMeta) {
+    return `<div class="amazon-price-meta">
+              <span class="amazon-price-time">${escapeAttr(amazonMeta.timestampText)}</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <button type="button" class="price-details-trigger" data-price-details-toggle aria-expanded="false" aria-controls="${escapeAttr(detailsId)}">${escapeAttr(amazonMeta.detailsLabel)}</button>
+            </div>
+            <div class="price-details-panel" id="${escapeAttr(detailsId)}" role="region" aria-label="Amazon pricing disclaimer" hidden>
+              <p>${escapeAttr(amazonMeta.detailsText)}</p>
+            </div>`;
+  }
+  if (isDemoPrice) {
+    return `<div class="amazon-price-meta">
+              <span class="amazon-price-time">Demonstration price for preview</span>
+            </div>`;
+  }
+  return '';
+}
+
+function renderPurchaseRegion(offers, listingTitle, productAvailability, contextId = 'pick') {
   if (!offers.length) return '';
 
-  // Single-retailer state: preserve the existing simple purchase button layout
+  // Single-retailer state: authoritative merchandise pricing layout extended uniformly
   if (offers.length === 1) {
     const offer = offers[0];
     const effectiveAvailability = offer.availability || productAvailability;
@@ -377,18 +369,29 @@ function renderPurchaseRegion(offers, listingTitle, productAvailability) {
     const targetAttr = offer.isPlaceholder ? '' : ' target="_blank"';
     const placeholderAttr = offer.isPlaceholder ? ` data-specimen-offer="${escapeAttr(offer.name)}"` : '';
     const ctaClass = offer.isUnavailable ? 'gift-buy-cta gift-buy-cta--muted' : 'gift-buy-cta';
+    const detailsId = `price-details-${contextId}`;
+    const priceMetaHtml = renderPriceDetailsMeta(offer.amazonMeta, offer.isDemoPrice, detailsId);
 
-    return `<div class="gift-purchase-bar">
-          <div class="gift-listing-stack">
-            <div class="gift-listing-ref">${escapeAttr(listingTitle)}</div>
-            ${effectiveAvailability ? `<div class="gift-availability-line">${renderAvailabilityInline(effectiveAvailability)}</div>` : ''}
+    return `<div class="merch-purchase-bar gift-purchase-unified">
+          <div class="merch-purchase-top">
+            <div class="gift-listing-stack">
+              <div class="merch-origin-line">
+                <span class="merch-origin-label">${escapeAttr(offer.name)}</span>
+                ${offer.formattedPrice ? `<span class="meta-sep" aria-hidden="true">·</span><span class="merch-price">${escapeAttr(offer.formattedPrice)}</span>` : ''}
+              </div>
+              ${listingTitle ? `<div class="gift-listing-ref">${escapeAttr(listingTitle)}</div>` : ''}
+              ${effectiveAvailability ? `<div class="gift-availability-line">${renderAvailabilityInline(effectiveAvailability)}</div>` : ''}
+              ${priceMetaHtml}
+            </div>
           </div>
-          ${offer.url
-            ? `<a class="${ctaClass}" href="${escapeAttr(offer.url)}"${relAttr}${targetAttr}${placeholderAttr}>
-                <span>${escapeAttr(offer.singleCtaLabel)}</span>
-                ${ICONS.external}
-              </a>`
-            : `<span class="gift-buy-cta gift-buy-cta--muted" aria-disabled="true">${escapeAttr(offer.singleCtaLabel)}</span>`}
+          <div class="merch-actions">
+            ${offer.url
+              ? `<a class="${ctaClass}" href="${escapeAttr(offer.url)}"${relAttr}${targetAttr}${placeholderAttr}>
+                  <span>${escapeAttr(offer.singleCtaLabel)}</span>
+                  ${ICONS.external}
+                </a>`
+              : `<span class="gift-buy-cta gift-buy-cta--muted" aria-disabled="true">${escapeAttr(offer.singleCtaLabel)}</span>`}
+          </div>
         </div>`;
   }
 
@@ -404,6 +407,8 @@ function renderPurchaseRegion(offers, listingTitle, productAvailability) {
       : isPrimary
         ? 'retailer-cta retailer-cta--primary'
         : 'retailer-cta retailer-cta--secondary';
+    const rowDetailsId = `price-details-${contextId}-r${idx + 1}`;
+    const rowPriceMetaHtml = renderPriceDetailsMeta(offer.amazonMeta, offer.isDemoPrice, rowDetailsId);
 
     return `<li class="retailer-row${offer.isUnavailable ? ' retailer-row--unavailable' : ''}">
               <div class="retailer-identity">
@@ -412,6 +417,7 @@ function renderPurchaseRegion(offers, listingTitle, productAvailability) {
                   ${offer.note ? `<span class="meta-sep" aria-hidden="true">·</span><span class="retailer-note">${escapeAttr(offer.note)}</span>` : ''}
                 </div>
                 ${offer.availability ? `<div class="retailer-availability">${renderAvailabilityInline(offer.availability)}</div>` : ''}
+                ${rowPriceMetaHtml}
               </div>
               <div class="retailer-offer-actions">
                 ${offer.formattedPrice ? `<span class="retailer-price">${escapeAttr(offer.formattedPrice)}</span>` : ''}
@@ -475,40 +481,27 @@ function renderProductDossier(ext) {
     </div>`;
 }
 
-function renderMerchandisePurchaseRegion(merch, item, listingTitle, contextPrefix = 'card') {
-  const selectId = `${contextPrefix}-variant-${item.anchorId}`;
-  const variantHtml = merch.variantSelector
-    ? `<div class="merch-variant-field">
-            <label for="${escapeAttr(selectId)}">${escapeAttr(merch.variantSelector.label)}</label>
-            <select id="${escapeAttr(selectId)}" class="merch-variant-select" data-variant-select data-variant-label="${escapeAttr(merch.variantSelector.label)}">
-              ${merch.variantSelector.options.map((opt) => `<option value="${escapeAttr(opt)}">${escapeAttr(opt)}</option>`).join('')}
-            </select>
-          </div>`
-    : '';
+function renderMerchandisePurchaseRegion(merch, item, listingTitle) {
+  const ctaClass = merch.isUnavailable ? 'gift-buy-cta gift-buy-cta--muted' : 'gift-buy-cta';
 
-  return `<div class="merch-purchase-bar" data-merch-box>
+  return `<div class="merch-purchase-bar">
           <div class="merch-purchase-top">
             <div class="gift-listing-stack">
               <div class="merch-origin-line">
                 <span class="merch-origin-label">${escapeAttr(merch.collectionLabel)}</span>
                 ${merch.formattedPrice ? `<span class="meta-sep" aria-hidden="true">·</span><span class="merch-price">${escapeAttr(merch.formattedPrice)}</span>` : ''}
               </div>
-              <div class="gift-listing-ref">${escapeAttr(listingTitle)}</div>
+              ${listingTitle ? `<div class="gift-listing-ref">${escapeAttr(listingTitle)}</div>` : ''}
               ${merch.availability ? `<div class="gift-availability-line">${renderAvailabilityInline(merch.availability)}</div>` : ''}
             </div>
-            ${variantHtml}
           </div>
           <div class="merch-actions">
-            <button type="button" class="merch-add-btn" data-add-to-cart data-sku="${escapeAttr(merch.sku)}" data-title="${escapeAttr(item.title)}" data-price="${escapeAttr(merch.unitPrice)}" data-price-formatted="${escapeAttr(merch.formattedPrice)}" data-image="${escapeAttr(item.imageSrc)}" data-url="${escapeAttr(merch.productUrl)}"${merch.isUnavailable ? ' disabled' : ''}>
-              ${ICONS.bag}
-              <span data-cart-btn-label>${merch.isUnavailable ? 'Out of Stock' : `Add to Cart${merch.formattedPrice ? ` · ${merch.formattedPrice}` : ''}`}</span>
-            </button>
             ${merch.productUrl
-              ? `<a class="merch-view-btn" href="${escapeAttr(merch.productUrl)}" rel="noopener" target="_blank">
-                  <span>View Product</span>
+              ? `<a class="${ctaClass}" href="${escapeAttr(merch.productUrl)}" rel="noopener" target="_blank">
+                  <span>${escapeAttr(merch.ctaLabel)}</span>
                   ${ICONS.external}
                 </a>`
-              : ''}
+              : `<span class="gift-buy-cta gift-buy-cta--muted" aria-disabled="true">${escapeAttr(merch.ctaLabel)}</span>`}
           </div>
         </div>`;
 }
@@ -566,8 +559,8 @@ function renderEditorsPick(page, mergedItems) {
   const plateTarget = primaryOffer?.isPlaceholder ? '' : ' target="_blank"';
 
   const purchaseBlock = merch
-    ? renderMerchandisePurchaseRegion(merch, item, parsed.listingTitle, 'editors-pick')
-    : renderPurchaseRegion(offers, parsed.listingTitle, ext.availability);
+    ? renderMerchandisePurchaseRegion(merch, item, parsed.listingTitle)
+    : renderPurchaseRegion(offers, parsed.listingTitle, ext.availability, `ep-${item.anchorId}`);
 
   return `<section class="editors-pick" id="editors-pick" aria-labelledby="editors-pick-heading">
       <div class="editors-pick-head">
@@ -600,11 +593,13 @@ function renderQuickPicks(page, mergedItems) {
       if (!item) return '';
       const parsed = parseProductListing(item.listingTitleRaw, item.buyButtonRaw);
       const merch = normalizeMerchandiseMeta(item);
+      const offers = normalizeRetailerOffers(item);
+      const primaryOffer = offers[0] || null;
       const ext = normalizeProductExtensions(item);
       const imgAttrs = buildImgDimensionAttrs(item.imageSrc);
-      const priceLabel = merch?.formattedPrice || parsed.price;
-      const sourceLabel = merch ? 'Science of Gifts Shop' : parsed.retailer;
-      const metaLine = [sourceLabel, priceLabel].filter(Boolean).join(' · ');
+      const isMulti = !merch && offers.length > 1;
+      const priceLabel = merch ? merch.formattedPrice : (isMulti ? '' : (primaryOffer?.formattedPrice || ''));
+      const sourceLabel = merch ? merch.collectionLabel : (isMulti ? `${offers.length} retailers` : (primaryOffer?.name || parsed.retailer));
 
       return `<li class="quick-pick-card">
           <a class="quick-pick-media" href="#${escapeAttr(item.anchorId)}">
@@ -615,7 +610,7 @@ function renderQuickPicks(page, mergedItems) {
             <h3><a href="#${escapeAttr(item.anchorId)}">${item.title}</a></h3>
             <p class="quick-pick-reason">${escapeAttr(qp.reason)}</p>
             <div class="quick-pick-foot">
-              <span class="quick-pick-meta">${escapeAttr(metaLine)}</span>
+              <span class="quick-pick-meta"><span>${escapeAttr(sourceLabel)}</span>${priceLabel ? ` <span class="meta-sep" aria-hidden="true">·</span> <span class="gift-price">${escapeAttr(priceLabel)}</span>` : ''}</span>
               <span class="quick-pick-actions">
                 ${ext.quickView ? `<button type="button" class="quick-pick-qv" data-quickview="${escapeAttr(item.anchorId)}" aria-label="Quick view: ${escapeAttr(item.title)}">Quick View</button>` : ''}
                 <a class="quick-pick-jump" href="#${escapeAttr(item.anchorId)}">Pick ${formatEditorialIndex(item.rank)} ${ICONS.arrowRight}</a>
@@ -745,8 +740,8 @@ function renderGiftEntry(item, page, quickViewRegistry) {
     : '';
 
   const purchaseHtml = merch
-    ? renderMerchandisePurchaseRegion(merch, item, parsed.listingTitle, 'card')
-    : renderPurchaseRegion(offers, parsed.listingTitle, ext.availability);
+    ? renderMerchandisePurchaseRegion(merch, item, parsed.listingTitle)
+    : renderPurchaseRegion(offers, parsed.listingTitle, ext.availability, item.anchorId);
 
   return `<section class="gift-entry" id="${escapeAttr(item.anchorId)}"${recipientAttr} aria-labelledby="title-${escapeAttr(item.anchorId)}">
     <header class="gift-entry-head">
@@ -1055,6 +1050,7 @@ function renderGuidePage(page, extensionsMap = {}, enhancement = null) {
   const mergedPage = {
     ...page,
     guideType: enhancement?.guideType || page.guideType || 'affiliate',
+    disclosureHtml: enhancement?.disclosureHtml || page.disclosureHtml || '',
     editorsPick: enhancement?.editorsPick || page.editorsPick || null,
     quickPicks: enhancement?.quickPicks || page.quickPicks || null,
     recipients: enhancement?.recipients || page.recipients || null,
@@ -1354,7 +1350,7 @@ function renderFrontPage(pages, dinosaurCollectionPage) {
     },
     {
       page: dinosaurCollectionPage,
-      formatNote: 'Merchandise-Only Guide · 7 Originals · 3:4 Portrait Photos · Add to Cart',
+      formatNote: 'Merchandise-Only Guide · 7 Originals · 3:4 Portrait Photos · Unified Shop Links',
     },
   ];
 

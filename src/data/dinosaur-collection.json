@@ -5,10 +5,10 @@
   "type": "guide",
   "guideType": "merchandise",
   "category": "Original Merchandise Collection",
-  "disclosureHtml": "<strong>Original Collection Note:</strong> Every item in this guide is an original Science of Gifts Shop design. Use <em>Add to Cart</em> to preview the merchandise bag interface or <em>View Product</em> to open the dedicated shop product page.",
+  "disclosureHtml": "<strong>Original Collection Note:</strong> Every item in this guide is an original Science of Gifts Shop design. Select any <em>Shop</em> button or photograph to open the dedicated product page on shop.scienceofgifts.com.",
   "head": {
     "title": "Science of Gifts Original Dinosaur Collection — Merchandise Gift Guide",
-    "description": "A merchandise-only editorial gift guide showcasing seven original Science of Gifts dinosaur designs photographed in natural 3:4 portrait proportions, with Add to Cart, sizing selection, and View Product links.",
+    "description": "A merchandise-only editorial gift guide showcasing seven original Science of Gifts dinosaur designs photographed in natural 3:4 portrait proportions, with unified Shop links and Quick View.",
     "ogTitle": "Science of Gifts Original Dinosaur Collection",
     "ogDescription": "Seven original Science of Gifts dinosaur gifts across apparel, drinkware, bags, and stationery—presented in our universal editorial template.",
     "ogImage": "./assets/dinosaur-gifts.jpg"
@@ -25,7 +25,7 @@
   },
   "introParagraphs": [
     "This merchandise-only edition uses the exact same universal editorial gift guide template as our hybrid and legacy affiliate guides—focusing solely on original Science of Gifts Shop pieces.",
-    "Every photograph below uses a natural 3:4 portrait aspect ratio rendered edge-to-edge without cropping or square letterboxing, paired with direct Add to Cart controls, size selection where apparel requires it, and View Product links to each dedicated shop page."
+    "Every photograph below uses a natural 3:4 portrait aspect ratio rendered edge-to-edge without cropping or square letterboxing, paired with direct Shop product links and concise Quick View summaries."
   ],
   "editorsPick": {
     "anchorId": "merch-1",
@@ -72,10 +72,6 @@
       "productUrl": "https://shop.scienceofgifts.com/products/dinosaur-unisex-premium-oversized-hoodie",
       "listingTitleRaw": "Dinosaur Unisex Premium Oversized Hoodie - Scienceofgifts.com",
       "buyButtonRaw": "View on Shop | $49",
-      "variant_selector": {
-        "label": "Size",
-        "options": ["S", "M", "L", "XL"]
-      },
       "specifications": [
         { "label": "Fit", "value": "Unisex oversized" },
         { "label": "Design", "value": "Triceratops skull graphic" }
@@ -176,10 +172,6 @@
       "productUrl": "https://shop.scienceofgifts.com/products/dinosaur-themed-knitted-cardigan",
       "listingTitleRaw": "Dinosaur Themed Knitted Cardigan Without Pocket - Scienceofgifts.com",
       "buyButtonRaw": "View on Shop | $49",
-      "variant_selector": {
-        "label": "Size",
-        "options": ["S", "M", "L", "XL"]
-      },
       "recipients": ["apparel"],
       "bodyBlocks": [
         {

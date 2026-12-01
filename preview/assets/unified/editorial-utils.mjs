@@ -152,26 +152,144 @@ const CURRENCY_SYMBOLS = {
 
 /**
  * Formats a verified price with an optional ISO currency code.
+ * Preserves explicit decimal precision (e.g., "28.00" -> "$28.00") while
+ * formatting whole integer numbers cleanly (e.g., 44 -> "$44").
  * Returns an empty string when no verified price is available (never fabricates a price).
  */
-export function formatOfferPrice(price, currency = 'USD') {
+export function formatOfferPrice(price, currency = 'USD', options = {}) {
   if (price === null || price === undefined) return '';
+  const code = String(currency || 'USD').toUpperCase();
+  const symbol = CURRENCY_SYMBOLS[code] || `${code} `;
+
   if (typeof price === 'string') {
     const trimmed = price.trim();
     if (!trimmed) return '';
     if (/^[£$€¥₹]|^[A-Z]{2}\$/i.test(trimmed)) return trimmed;
+    const hasExplicitCents = /\.\d{2}$/.test(trimmed);
     const numeric = Number(trimmed.replace(/,/g, ''));
     if (!Number.isFinite(numeric)) return trimmed;
-    return formatOfferPrice(numeric, currency);
+    return formatOfferPrice(numeric, code, { ...options, alwaysCents: options.alwaysCents || hasExplicitCents });
   }
+
   if (typeof price !== 'number' || !Number.isFinite(price) || price < 0) return '';
-  const code = String(currency || 'USD').toUpperCase();
-  const symbol = CURRENCY_SYMBOLS[code] || `${code} `;
-  const hasCents = Math.round(price * 100) % 100 !== 0;
+  const hasCents = options.alwaysCents || Math.round(price * 100) % 100 !== 0;
   const formattedNumber = hasCents
     ? price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     : price.toLocaleString('en-US', { maximumFractionDigits: 0 });
   return `${symbol}${formattedNumber}`;
+}
+
+/**
+ * Formats an ISO pricing timestamp cleanly for display (never leaks raw ISO strings).
+ */
+export function formatPriceTimestamp(value) {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  const ms = Date.parse(raw);
+  if (!Number.isFinite(ms)) return '';
+  const date = new Date(ms);
+  const formatted = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'UTC',
+  }).format(date);
+  return `${formatted} UTC`;
+}
+
+/**
+ * Resolves all five supported pricing states (fixed, from, range, unknown, expired)
+ * from product or retailer offer data without leaving empty space or placeholders.
+ */
+export function resolveOfferPricing(source, referenceNow = null) {
+  const currency = String(source?.currency || 'USD').toUpperCase();
+  const explicitState = String(source?.price_state || source?.price_type || '').trim().toLowerCase();
+  const nowMs = referenceNow !== null && referenceNow !== undefined ? Date.parse(referenceNow) : Date.now();
+  const expiresMs = source?.price_expires_at ? Date.parse(source.price_expires_at) : NaN;
+  const isExpired = explicitState === 'expired'
+    || (Number.isFinite(expiresMs) && Number.isFinite(nowMs) && expiresMs <= nowMs);
+
+  if (explicitState === 'unknown' || isExpired) {
+    return {
+      state: isExpired ? 'expired' : 'unknown',
+      displayPrice: '',
+      hasPrice: false,
+      updatedLabel: '',
+      isDemoPrice: false,
+    };
+  }
+
+  let state = explicitState || 'fixed';
+  let displayPrice = '';
+
+  const hasRangeBounds = source?.price_min !== undefined && source?.price_min !== null
+    && source?.price_max !== undefined && source?.price_max !== null;
+
+  if (state === 'range' || hasRangeBounds) {
+    const minStr = formatOfferPrice(source?.price_min, currency);
+    const maxStr = formatOfferPrice(source?.price_max, currency);
+    if (minStr && maxStr) {
+      state = 'range';
+      displayPrice = `${minStr}–${maxStr}`;
+    }
+  } else if (state === 'from') {
+    const fromStr = formatOfferPrice(source?.price, currency);
+    if (fromStr) {
+      displayPrice = `From ${fromStr}`;
+    }
+  } else {
+    state = 'fixed';
+    displayPrice = formatOfferPrice(source?.price, currency);
+  }
+
+  if (!displayPrice) {
+    return {
+      state: 'unknown',
+      displayPrice: '',
+      hasPrice: false,
+      updatedLabel: '',
+      isDemoPrice: false,
+    };
+  }
+
+  return {
+    state,
+    displayPrice,
+    hasPrice: true,
+    updatedLabel: formatPriceTimestamp(source?.price_updated_at || source?.price_timestamp || ''),
+    isDemoPrice: Boolean(source?.is_demo_price || source?.price_demo),
+  };
+}
+
+/**
+ * Builds Amazon pricing timestamp + accessible Price Details disclaimer data
+ * strictly when an Amazon offer shows a verified price.
+ */
+export function buildAmazonPriceMeta(retailerName, pricing, customDisclaimer = '') {
+  if (!pricing?.hasPrice || !/amazon/i.test(String(retailerName || ''))) {
+    return null;
+  }
+
+  const baseDisclaimer = String(customDisclaimer || '').trim()
+    || 'Product prices and availability are accurate as of the date and time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.';
+
+  const timestampText = pricing.updatedLabel
+    ? `${pricing.isDemoPrice ? 'Demo price' : 'Price'} as of ${pricing.updatedLabel}`
+    : (pricing.isDemoPrice ? 'Demo price indicator' : 'Price subject to change');
+
+  const detailsText = pricing.isDemoPrice
+    ? `${baseDisclaimer} Prices displayed in this preview are clearly marked demonstration values.`
+    : baseDisclaimer;
+
+  return {
+    requiresTimestamp: true,
+    timestampText,
+    detailsLabel: 'Price details',
+    detailsText,
+  };
 }
 
 const AVAILABILITY_MAP = {
@@ -217,22 +335,47 @@ export function normalizeRelAttribute(rel, isInternal = false) {
   return [...tokens].join(' ');
 }
 
-function buildSingleRetailerCta(name, formattedPrice, isUnavailable) {
-  const shortName = /^science of gifts shop$/i.test(name) ? 'Shop' : name;
-  if (isUnavailable) {
-    return `Check availability on ${shortName}`;
+function buildRetailerCtaLabels(name, pricing, isUnavailable, isMerchandise = false) {
+  const isShop = isMerchandise || /^science of gifts/i.test(name);
+  const isEtsy = /^etsy$/i.test(name);
+
+  if (isShop) {
+    return {
+      singleCtaLabel: isUnavailable
+        ? 'Check availability on Shop'
+        : pricing.hasPrice
+          ? `Shop · ${pricing.displayPrice}`
+          : 'Shop',
+      rowCtaLabel: isUnavailable ? 'Check stock' : pricing.hasPrice ? 'Shop' : 'Check Price',
+    };
   }
-  if (formattedPrice) {
-    return `View on ${shortName} · ${formattedPrice}`;
+
+  if (isEtsy) {
+    return {
+      singleCtaLabel: isUnavailable
+        ? 'Check availability on Etsy'
+        : pricing.hasPrice
+          ? `Shop on Etsy · ${pricing.displayPrice}`
+          : 'Check Price on Etsy',
+      rowCtaLabel: isUnavailable ? 'Check stock' : pricing.hasPrice ? 'Shop on Etsy' : 'Check Price',
+    };
   }
-  return `Check price on ${shortName}`;
+
+  return {
+    singleCtaLabel: isUnavailable
+      ? `Check availability on ${name}`
+      : pricing.hasPrice
+        ? `View on ${name} · ${pricing.displayPrice}`
+        : `Check Price on ${name}`,
+    rowCtaLabel: isUnavailable ? 'Check stock' : pricing.hasPrice ? 'View offer' : 'Check Price',
+  };
 }
 
 /**
  * Normalizes retailer offers from either the structured `retailers` array (Jekyll/Sanity ready)
  * or legacy single-retailer item fields (`productUrl`, `listingTitleRaw`, `buyButtonRaw`, `rel`).
  */
-export function normalizeRetailerOffers(item) {
+export function normalizeRetailerOffers(item, referenceNow = null) {
   const parsed = parseProductListing(item?.listingTitleRaw || '', item?.buyButtonRaw || '');
 
   if (Array.isArray(item?.retailers) && item.retailers.length > 0) {
@@ -242,7 +385,7 @@ export function normalizeRetailerOffers(item) {
         const name = r.name.trim();
         const url = String(r.url || '').trim();
         const currency = String(r.currency || 'USD').toUpperCase();
-        const formattedPrice = formatOfferPrice(r.price, currency);
+        const pricing = resolveOfferPricing({ ...r, currency }, referenceNow);
         const availability = formatAvailabilityMeta(
           r.availability
             ? (typeof r.availability === 'string'
@@ -254,20 +397,22 @@ export function normalizeRetailerOffers(item) {
         const isPlaceholder = Boolean(r.is_placeholder);
         const rel = normalizeRelAttribute(r.rel ?? (r.affiliate ? 'nofollow sponsored' : ''), false);
         const note = String(r.note || '').trim();
-        const singleCtaLabel = r.cta_label
-          ? String(r.cta_label).trim()
-          : buildSingleRetailerCta(name, formattedPrice, isUnavailable);
+        const defaultLabels = buildRetailerCtaLabels(name, pricing, isUnavailable, false);
+        const singleCtaLabel = r.cta_label ? String(r.cta_label).trim() : defaultLabels.singleCtaLabel;
         const rowCtaLabel = r.cta_label
           ? String(r.cta_label).trim()
-          : (isUnavailable
-              ? (url ? 'Check stock' : 'Unavailable')
-              : (formattedPrice ? 'View offer' : 'Check price'));
+          : (isUnavailable && !url ? 'Unavailable' : defaultLabels.rowCtaLabel);
+        const amazonMeta = buildAmazonPriceMeta(name, pricing, r.price_disclaimer || '');
 
         return {
           name,
           url,
           currency,
-          formattedPrice,
+          formattedPrice: pricing.displayPrice,
+          priceState: pricing.state,
+          hasPrice: pricing.hasPrice,
+          isDemoPrice: pricing.isDemoPrice,
+          amazonMeta,
           note,
           availability,
           isUnavailable,
@@ -279,24 +424,33 @@ export function normalizeRetailerOffers(item) {
       });
   }
 
-  const formattedPrice = formatOfferPrice(parsed.price, item?.currency || 'USD');
+  const currency = String(item?.currency || 'USD').toUpperCase();
+  const itemPriceInput = item?.price !== undefined ? item.price : parsed.price;
+  const pricing = resolveOfferPricing({ ...item, price: itemPriceInput, currency }, referenceNow);
   const availability = formatAvailabilityMeta(item?.availability);
   const isUnavailable = availability?.status === 'unavailable';
   const rel = normalizeRelAttribute(item?.rel, false);
   const name = parsed.retailer || 'Retailer';
+  const labels = buildRetailerCtaLabels(name, pricing, isUnavailable, false);
+  const amazonMeta = buildAmazonPriceMeta(name, pricing, item?.price_disclaimer || '');
+
   return [
     {
       name,
       url: String(item?.productUrl || '').trim(),
-      currency: String(item?.currency || 'USD').toUpperCase(),
-      formattedPrice,
+      currency,
+      formattedPrice: pricing.displayPrice,
+      priceState: pricing.state,
+      hasPrice: pricing.hasPrice,
+      isDemoPrice: pricing.isDemoPrice,
+      amazonMeta,
       note: '',
       availability,
       isUnavailable,
       isPlaceholder: false,
       rel,
-      singleCtaLabel: buildSingleRetailerCta(name, formattedPrice, isUnavailable),
-      rowCtaLabel: formattedPrice ? 'View offer' : 'Check price',
+      singleCtaLabel: labels.singleCtaLabel,
+      rowCtaLabel: labels.rowCtaLabel,
     },
   ];
 }
@@ -344,7 +498,7 @@ export function normalizeProductExtensions(item) {
               ? 'Jump to pick'
               : formattedPrice
                 ? `View${retailer ? ` on ${retailer}` : ''} · ${formattedPrice}`
-                : `Check price${retailer ? ` on ${retailer}` : ''}`;
+                : `Check Price${retailer ? ` on ${retailer}` : ''}`;
 
           return {
             title: String(p.title).trim(),
@@ -394,10 +548,10 @@ export function classifyImageAspect(width, height) {
 }
 
 /**
- * Normalizes optional original Science of Gifts merchandise metadata (for Add to Cart,
- * variant selection, and dedicated View Product page links). Returns null for affiliate items.
+ * Normalizes optional original Science of Gifts merchandise metadata (using the
+ * unified "Shop · $Price" link control). Returns null for affiliate items.
  */
-export function normalizeMerchandiseMeta(item) {
+export function normalizeMerchandiseMeta(item, referenceNow = null) {
   const explicitType = String(item?.product_type || '').trim().toLowerCase();
   const isMerch = explicitType === 'merchandise' || Boolean(item?.is_original_merchandise);
   if (!isMerch) return null;
@@ -405,64 +559,24 @@ export function normalizeMerchandiseMeta(item) {
   const parsed = parseProductListing(item?.listingTitleRaw || '', item?.buyButtonRaw || '');
   const currency = String(item?.currency || 'USD').toUpperCase();
   const rawPrice = item?.price !== undefined && item?.price !== null ? item.price : parsed.price;
-  const formattedPrice = formatOfferPrice(rawPrice, currency);
-  const numericPrice = typeof rawPrice === 'number'
-    ? rawPrice
-    : Number(String(rawPrice || '').replace(/[^0-9.]/g, ''));
-  const unitPrice = Number.isFinite(numericPrice) && numericPrice > 0 ? numericPrice : 0;
-
-  let variantSelector = null;
-  if (item?.variant_selector && String(item.variant_selector.label || '').trim() && Array.isArray(item.variant_selector.options)) {
-    const options = item.variant_selector.options.map((o) => String(o || '').trim()).filter(Boolean);
-    if (options.length) {
-      variantSelector = {
-        label: String(item.variant_selector.label).trim(),
-        options,
-      };
-    }
-  }
-
+  const pricing = resolveOfferPricing({ ...item, price: rawPrice, currency }, referenceNow);
   const availability = formatAvailabilityMeta(item?.availability);
   const isUnavailable = availability?.status === 'unavailable';
   const productUrl = String(item?.view_product_url || item?.productUrl || '').trim();
+  const collectionLabel = String(item?.collection_label || 'Science of Gifts Original').trim();
+  const labels = buildRetailerCtaLabels(collectionLabel, pricing, isUnavailable, true);
 
   return {
     isMerchandise: true,
-    sku: String(item?.sku || item?.anchorId || '').trim(),
     productUrl,
     currency,
-    unitPrice,
-    formattedPrice,
-    variantSelector,
+    formattedPrice: pricing.displayPrice,
+    priceState: pricing.state,
+    hasPrice: pricing.hasPrice,
+    isDemoPrice: pricing.isDemoPrice,
+    ctaLabel: labels.singleCtaLabel,
     availability,
     isUnavailable,
-    collectionLabel: String(item?.collection_label || 'Science of Gifts Original').trim(),
+    collectionLabel,
   };
 }
-
-/**
- * Computes item count and formatted subtotal for the prototype merchandise cart drawer.
- */
-export function calculateCartSubtotal(items) {
-  if (!Array.isArray(items) || items.length === 0) {
-    return { itemCount: 0, subtotal: 0, formattedSubtotal: '$0' };
-  }
-  let itemCount = 0;
-  let subtotal = 0;
-  for (const entry of items) {
-    const qty = Math.max(1, Math.floor(Number(entry?.quantity) || 1));
-    const unit = Number(entry?.unitPrice);
-    itemCount += qty;
-    if (Number.isFinite(unit) && unit > 0) {
-      subtotal += unit * qty;
-    }
-  }
-  subtotal = Math.round(subtotal * 100) / 100;
-  return {
-    itemCount,
-    subtotal,
-    formattedSubtotal: formatOfferPrice(subtotal, 'USD') || '$0',
-  };
-}
-
-

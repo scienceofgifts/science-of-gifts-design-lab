@@ -2,6 +2,7 @@
   "paris-themed-gifts": {
     "guideType": "hybrid",
     "formatLabel": "Hybrid Guide · Original Merchandise & Affiliate Picks",
+    "disclosureHtml": "Some of the links on this website are affiliate links, meaning I may earn a commission if you make a purchase through those links, at no additional cost to you. <em>Preview note:</em> Verified-looking affiliate figures below (such as <strong>$28.00</strong>, <strong>From $24.90</strong>, <strong>$35.00</strong>, and <strong>$25–$35</strong>) are clearly labeled demonstration states showing fixed, starting, range, unknown, expired, and multi-retailer pricing.",
     "editorsPick": {
       "anchorId": "H1",
       "kicker": "Editor’s Pick",
@@ -69,6 +70,11 @@
         "recipients": ["commuters", "home-desk"]
       },
       "pick-3": {
+        "price_state": "fixed",
+        "price": "28.00",
+        "currency": "USD",
+        "price_updated_at": "2026-11-30T22:00:00Z",
+        "is_demo_price": true,
         "quick_view": true,
         "recipients": ["readers"]
       },
@@ -85,6 +91,12 @@
         "recipients": ["commuters", "keepsakes"]
       },
       "pick-6": {
+        "price_state": "from",
+        "price": "24.90",
+        "currency": "USD",
+        "price_updated_at": "2026-11-30T22:00:00Z",
+        "is_demo_price": true,
+        "quick_view": true,
         "recipients": ["readers", "home-desk"]
       },
       "pick-7": {
@@ -93,9 +105,26 @@
         "quick_view": true,
         "recipients": ["commuters", "home-desk"]
       },
-      "pick-8": { "recipients": ["home-desk", "keepsakes"] },
-      "pick-9": { "recipients": ["food-wine", "readers"] },
-      "pick-10": { "recipients": ["keepsakes"] },
+      "pick-8": {
+        "price_state": "fixed",
+        "price": "35.00",
+        "currency": "USD",
+        "is_demo_price": true,
+        "quick_view": true,
+        "recipients": ["home-desk", "keepsakes"]
+      },
+      "pick-9": {
+        "price_state": "unknown",
+        "recipients": ["food-wine", "readers"]
+      },
+      "pick-10": {
+        "price_state": "range",
+        "price_min": 25,
+        "price_max": 35,
+        "currency": "USD",
+        "is_demo_price": true,
+        "recipients": ["keepsakes"]
+      },
       "pick-11": {
         "product_type": "merchandise",
         "quick_view": true,
@@ -106,25 +135,65 @@
         "quick_view": true,
         "recipients": ["commuters"]
       },
-      "pick-13": { "recipients": ["readers"] },
+      "pick-13": {
+        "price_state": "unknown",
+        "recipients": ["readers"]
+      },
       "pick-14": {
         "product_type": "merchandise",
         "quick_view": true,
         "recipients": ["home-desk"]
       },
       "pick-15": { "recipients": ["home-desk", "readers"] },
-      "pick-16": { "recipients": ["readers", "home-desk"] },
+      "pick-16": {
+        "price_state": "expired",
+        "price": "29.95",
+        "currency": "USD",
+        "price_updated_at": "2026-11-26T10:00:00Z",
+        "price_expires_at": "2026-11-28T10:00:00Z",
+        "recipients": ["readers", "home-desk"]
+      },
       "pick-17": { "recipients": ["food-wine", "readers"] },
       "pick-18": { "recipients": ["readers", "home-desk"] },
-      "pick-19": { "recipients": ["food-wine", "readers"] },
+      "pick-19": {
+        "quick_view": true,
+        "retailers": [
+          {
+            "name": "Amazon",
+            "url": "https://www.amazon.com/My-Paris-Kitchen-Recipes-Stories/dp/1607742675/?tag=scienceofgift-20",
+            "price_state": "fixed",
+            "price": "24.50",
+            "currency": "USD",
+            "price_updated_at": "2026-11-30T22:00:00Z",
+            "is_demo_price": true,
+            "availability": "in_stock",
+            "note": "Hardcover edition",
+            "affiliate": true
+          },
+          {
+            "name": "Bookshop.org",
+            "url": "https://www.amazon.com/My-Paris-Kitchen-Recipes-Stories/dp/1607742675/?tag=scienceofgift-20",
+            "price_state": "from",
+            "price": "29.00",
+            "currency": "USD",
+            "is_demo_price": true,
+            "note": "Demo listing · Independent bookstores",
+            "affiliate": true
+          },
+          {
+            "name": "Independent Bookseller",
+            "url": "https://www.amazon.com/My-Paris-Kitchen-Recipes-Stories/dp/1607742675/?tag=scienceofgift-20",
+            "price_state": "unknown",
+            "availability": "check_availability",
+            "affiliate": true
+          }
+        ],
+        "recipients": ["food-wine", "readers"]
+      },
       "pick-20": {
         "imageSrc": "./assets/merch/paris-hoodie-portrait.jpg",
         "product_type": "merchandise",
         "quick_view": true,
-        "variant_selector": {
-          "label": "Size",
-          "options": ["S", "M", "L", "XL"]
-        },
         "recipients": ["keepsakes", "commuters"]
       },
       "pick-21": { "recipients": ["food-wine", "home-desk"] },
@@ -141,11 +210,7 @@
       "H1": {
         "imageSrc": "./assets/merch/dinosaur-hoodie-portrait.jpg",
         "product_type": "merchandise",
-        "quick_view": true,
-        "variant_selector": {
-          "label": "Size",
-          "options": ["S", "M", "L", "XL"]
-        }
+        "quick_view": true
       },
       "pick-2": {
         "imageSrc": "./assets/merch/dinosaur-mug-portrait.jpg",
@@ -165,11 +230,7 @@
       "pick-5": {
         "imageSrc": "./assets/merch/dinosaur-cardigan-portrait.jpg",
         "product_type": "merchandise",
-        "quick_view": true,
-        "variant_selector": {
-          "label": "Size",
-          "options": ["S", "M", "L", "XL"]
-        }
+        "quick_view": true
       },
       "pick-8": {
         "imageSrc": "./assets/merch/dinosaur-notebook-portrait.jpg",

@@ -2,11 +2,9 @@ import {
   scoreSearchEntries,
   validateNewsletterEmail,
   computeReadingProgress,
-  calculateCartSubtotal,
 } from './editorial-utils.mjs';
 
 const STORAGE_KEY = 'sog-editorial-saved-v2';
-const CART_STORAGE_KEY = 'sog-editorial-cart-v1';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const header = document.getElementById('site-header');
 const progressFill = document.querySelector('[data-reading-progress]');
@@ -423,9 +421,6 @@ for (const trigger of document.querySelectorAll('[data-open]')) {
       confirmingClearAll = false;
       renderSavedDrawer();
     }
-    if (dialog === cartDialog) {
-      renderCartDrawer();
-    }
     if (dialog === searchDialog) {
       void runSearch();
     }
@@ -595,6 +590,37 @@ function buildAvailabilityEl(availability) {
   return createEl('span', text, `availability-text availability-text--${availability.tone || 'neutral'}`);
 }
 
+function appendPriceDetailsMeta(container, amazonMeta, isDemoPrice, detailsId) {
+  if (!container) return;
+  if (amazonMeta) {
+    const row = createEl('div', '', 'amazon-price-meta');
+    row.append(createEl('span', amazonMeta.timestampText, 'amazon-price-time'));
+    const sep = createEl('span', '·', 'meta-sep');
+    sep.setAttribute('aria-hidden', 'true');
+    const toggle = createEl('button', amazonMeta.detailsLabel || 'Price details', 'price-details-trigger');
+    toggle.type = 'button';
+    toggle.dataset.priceDetailsToggle = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', detailsId);
+    row.append(sep, toggle);
+    container.append(row);
+
+    const panel = createEl('div', '', 'price-details-panel');
+    panel.id = detailsId;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', 'Amazon pricing disclaimer');
+    panel.hidden = true;
+    panel.append(createEl('p', amazonMeta.detailsText));
+    container.append(panel);
+    return;
+  }
+  if (isDemoPrice) {
+    const row = createEl('div', '', 'amazon-price-meta');
+    row.append(createEl('span', 'Demonstration price for preview', 'amazon-price-time'));
+    container.append(row);
+  }
+}
+
 const quickviewDialog = document.getElementById('quickview');
 const quickviewCatalogEl = document.getElementById('quickview-catalog');
 let quickviewCatalog = {};
@@ -651,12 +677,11 @@ function renderQuickViewModal(item) {
     content.append(createEl('p', item.summary, 'quickview-summary'));
   }
 
-  // Purchase region (Merchandise Add to Cart + View Product OR Affiliate single/multi-retailer)
+  // Unified purchase region (Merchandise Shop button OR Affiliate single/multi-retailer)
   const merch = item.merchandise;
   const offers = Array.isArray(item.offers) ? item.offers : [];
   if (merch && merch.isMerchandise) {
     const box = createEl('div', '', 'merch-purchase-bar');
-    box.dataset.merchBox = '';
 
     const top = createEl('div', '', 'merch-purchase-top');
     const stack = createEl('div', '', 'gift-listing-stack');
@@ -675,69 +700,51 @@ function renderQuickViewModal(item) {
       stack.append(availLine);
     }
     top.append(stack);
-
-    if (merch.variantSelector && Array.isArray(merch.variantSelector.options) && merch.variantSelector.options.length) {
-      const field = createEl('div', '', 'merch-variant-field');
-      const selectId = `qv-variant-${item.anchorId}`;
-      const label = createEl('label', merch.variantSelector.label);
-      label.setAttribute('for', selectId);
-      const select = createEl('select', '', 'merch-variant-select');
-      select.id = selectId;
-      select.dataset.variantSelect = '';
-      select.dataset.variantLabel = merch.variantSelector.label;
-      for (const opt of merch.variantSelector.options) {
-        const optionEl = document.createElement('option');
-        optionEl.value = opt;
-        optionEl.textContent = opt;
-        select.append(optionEl);
-      }
-      field.append(label, select);
-      top.append(field);
-    }
     box.append(top);
 
     const actions = createEl('div', '', 'merch-actions');
-    const addBtn = createEl('button', '', 'merch-add-btn');
-    addBtn.type = 'button';
-    addBtn.dataset.addToCart = '';
-    addBtn.dataset.sku = merch.sku || item.anchorId;
-    addBtn.dataset.title = item.title;
-    addBtn.dataset.price = String(merch.unitPrice || 0);
-    addBtn.dataset.priceFormatted = merch.formattedPrice || '';
-    addBtn.dataset.image = item.imageSrc || '';
-    addBtn.dataset.url = merch.productUrl || '';
-    if (merch.isUnavailable) addBtn.disabled = true;
-    const labelSpan = createEl(
-      'span',
-      merch.isUnavailable ? 'Out of Stock' : `Add to Cart${merch.formattedPrice ? ` · ${merch.formattedPrice}` : ''}`,
-    );
-    labelSpan.dataset.cartBtnLabel = '';
-    addBtn.append(createBagSvg(), labelSpan);
-    actions.append(addBtn);
-
+    const ctaClass = merch.isUnavailable ? 'gift-buy-cta gift-buy-cta--muted' : 'gift-buy-cta';
+    const ctaText = merch.ctaLabel || (merch.formattedPrice ? `Shop · ${merch.formattedPrice}` : 'Shop');
     if (merch.productUrl) {
-      const viewLink = createEl('a', '', 'merch-view-btn');
-      viewLink.href = merch.productUrl;
-      viewLink.rel = 'noopener';
-      viewLink.target = '_blank';
-      viewLink.append(createEl('span', 'View Product'), createExternalSvg());
-      actions.append(viewLink);
+      const shopLink = createEl('a', '', ctaClass);
+      shopLink.href = merch.productUrl;
+      shopLink.rel = 'noopener';
+      shopLink.target = '_blank';
+      shopLink.append(createEl('span', ctaText), createExternalSvg());
+      actions.append(shopLink);
+    } else {
+      const span = createEl('span', ctaText, 'gift-buy-cta gift-buy-cta--muted');
+      span.setAttribute('aria-disabled', 'true');
+      actions.append(span);
     }
     box.append(actions);
     content.append(box);
   } else if (offers.length === 1) {
     const offer = offers[0];
-    const bar = createEl('div', '', 'gift-purchase-bar');
+    const bar = createEl('div', '', 'merch-purchase-bar gift-purchase-unified');
+
+    const top = createEl('div', '', 'merch-purchase-top');
     const stack = createEl('div', '', 'gift-listing-stack');
-    stack.append(createEl('div', offer.name, 'gift-listing-ref'));
+    const origin = createEl('div', '', 'merch-origin-line');
+    origin.append(createEl('span', offer.name, 'merch-origin-label'));
+    if (offer.formattedPrice) {
+      const sep = createEl('span', '·', 'meta-sep');
+      sep.setAttribute('aria-hidden', 'true');
+      origin.append(sep, createEl('span', offer.formattedPrice, 'merch-price'));
+    }
+    stack.append(origin);
+
     const availEl = buildAvailabilityEl(offer.availability || item.availability);
     if (availEl) {
       const availLine = createEl('div', '', 'gift-availability-line');
       availLine.append(availEl);
       stack.append(availLine);
     }
-    bar.append(stack);
+    appendPriceDetailsMeta(stack, offer.amazonMeta, offer.isDemoPrice, `price-details-qv-${item.anchorId}`);
+    top.append(stack);
+    bar.append(top);
 
+    const actions = createEl('div', '', 'merch-actions');
     const ctaClass = offer.isUnavailable ? 'gift-buy-cta gift-buy-cta--muted' : 'gift-buy-cta';
     if (offer.url) {
       const a = createEl('a', '', ctaClass);
@@ -746,12 +753,13 @@ function renderQuickViewModal(item) {
       if (!offer.isPlaceholder) a.target = '_blank';
       if (offer.isPlaceholder) a.dataset.specimenOffer = offer.name;
       a.append(createEl('span', offer.singleCtaLabel), createExternalSvg());
-      bar.append(a);
+      actions.append(a);
     } else {
       const span = createEl('span', offer.singleCtaLabel, 'gift-buy-cta gift-buy-cta--muted');
       span.setAttribute('aria-disabled', 'true');
-      bar.append(span);
+      actions.append(span);
     }
+    bar.append(actions);
     content.append(bar);
   } else if (offers.length > 1) {
     const wtb = createEl('div', '', 'where-to-buy');
@@ -783,6 +791,7 @@ function renderQuickViewModal(item) {
         availRow.append(availEl);
         idCol.append(availRow);
       }
+      appendPriceDetailsMeta(idCol, offer.amazonMeta, offer.isDemoPrice, `price-details-qv-${item.anchorId}-r${idx + 1}`);
 
       const actCol = createEl('div', '', 'retailer-offer-actions');
       if (offer.formattedPrice) {
@@ -963,25 +972,20 @@ document.addEventListener('click', (event) => {
 });
 
 /* ==========================================================================
- * 8. Browse by Recipient Filtering & Original Merchandise Bag (Prototype UI)
+ * 8. Browse by Recipient Filtering & Amazon Price Details Disclosure
  * ========================================================================== */
 
-function createBagSvg() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('width', '15');
-  svg.setAttribute('height', '15');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.75');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  p.setAttribute('d', 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0');
-  svg.append(p);
-  return svg;
-}
+document.addEventListener('click', (event) => {
+  const toggle = event.target instanceof Element ? event.target.closest('[data-price-details-toggle]') : null;
+  if (!toggle) return;
+  const targetId = toggle.getAttribute('aria-controls');
+  if (!targetId) return;
+  const panel = document.getElementById(targetId);
+  if (!panel) return;
+  const nextExpanded = toggle.getAttribute('aria-expanded') !== 'true';
+  toggle.setAttribute('aria-expanded', String(nextExpanded));
+  panel.hidden = !nextExpanded;
+});
 
 const recipientNav = document.querySelector('[data-recipient-nav]');
 const recipientStatus = recipientNav?.querySelector('[data-recipient-status]');
@@ -1038,222 +1042,3 @@ if (recipientNav) {
     });
   }
 }
-
-const cartDialog = document.getElementById('cart');
-
-function getCart() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
-    return Array.isArray(parsed)
-      ? parsed.filter((item) => item && typeof item.key === 'string' && typeof item.title === 'string')
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-function putCart(items) {
-  try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function syncCartUi() {
-  const entries = getCart();
-  const { itemCount } = calculateCartSubtotal(entries);
-
-  for (const el of document.querySelectorAll('[data-cart-count]')) {
-    el.textContent = `(${itemCount})`;
-    el.dataset.empty = itemCount === 0 ? 'true' : 'false';
-  }
-  for (const btn of document.querySelectorAll('[data-open="cart"]')) {
-    btn.setAttribute('aria-label', `Shopping bag (${itemCount})`);
-  }
-}
-
-function renderCartDrawer() {
-  if (!cartDialog) return;
-  const entries = getCart();
-  const { itemCount, formattedSubtotal } = calculateCartSubtotal(entries);
-  const noun = itemCount === 1 ? 'item' : 'items';
-
-  const summaryEl = cartDialog.querySelector('[data-cart-summary]');
-  const subtotalEl = cartDialog.querySelector('[data-cart-subtotal]');
-  const clearBtn = cartDialog.querySelector('[data-cart-clear]');
-  const listWrap = cartDialog.querySelector('[data-cart-list]');
-
-  if (summaryEl) summaryEl.textContent = `Science of Gifts Original Merchandise · ${itemCount} ${noun}`;
-  if (subtotalEl) subtotalEl.textContent = `Subtotal: ${formattedSubtotal}`;
-  if (clearBtn) clearBtn.hidden = entries.length === 0;
-  if (!listWrap) return;
-
-  listWrap.replaceChildren();
-
-  const note = createEl(
-    'p',
-    'Frontend bag preview — no checkout backend is connected. Use View Product on any item to complete purchases on the official Science of Gifts Shop.',
-    'cart-preview-note',
-  );
-  listWrap.append(note);
-
-  if (entries.length === 0) {
-    const empty = createEl('div', '', 'saved-empty');
-    empty.append(
-      createEl('h3', 'Your bag is empty'),
-      createEl('p', 'Add original Science of Gifts merchandise from our hybrid or merchandise-only guides to preview cart controls and variant selection.'),
-    );
-    const browse = createEl('a', 'View Original Dinosaur Collection', 'btn-editorial-primary');
-    browse.href = './dinosaur-collection.html';
-    browse.addEventListener('click', () => closeDialog(cartDialog));
-    empty.append(browse);
-    listWrap.append(empty);
-    return;
-  }
-
-  const ul = createEl('ul', '', 'saved-cards');
-  for (const entry of entries) {
-    const li = createEl('li', '', 'saved-card');
-
-    const thumb = createEl('a', '', 'saved-card-thumb');
-    thumb.href = entry.url || '#';
-    thumb.rel = 'noopener';
-    thumb.target = '_blank';
-    thumb.setAttribute('tabindex', '-1');
-    thumb.setAttribute('aria-hidden', 'true');
-    if (entry.image) {
-      const img = document.createElement('img');
-      img.src = entry.image;
-      img.alt = '';
-      img.loading = 'lazy';
-      thumb.append(img);
-    }
-
-    const info = createEl('div', '', 'saved-card-info');
-    const metaParts = [entry.formattedPrice || ''];
-    if (entry.variantValue) {
-      metaParts.push(`${entry.variantLabel || 'Option'}: ${entry.variantValue}`);
-    }
-    info.append(createEl('div', metaParts.filter(Boolean).join(' · '), 'saved-card-meta'));
-
-    const link = createEl('a', entry.title, 'saved-card-title');
-    link.href = entry.url || '#';
-    link.rel = 'noopener';
-    link.target = '_blank';
-    info.append(link);
-
-    const qtyRow = createEl('div', '', 'cart-qty-row');
-    const minus = createEl('button', '−', 'cart-qty-btn');
-    minus.type = 'button';
-    minus.setAttribute('aria-label', `Decrease quantity of ${entry.title}`);
-    minus.addEventListener('click', () => {
-      const next = getCart()
-        .map((it) => (it.key === entry.key ? { ...it, quantity: (it.quantity || 1) - 1 } : it))
-        .filter((it) => it.quantity > 0);
-      if (putCart(next)) {
-        syncCartUi();
-        renderCartDrawer();
-      }
-    });
-
-    const qtyVal = createEl('span', String(entry.quantity || 1), 'cart-qty-val');
-
-    const plus = createEl('button', '+', 'cart-qty-btn');
-    plus.type = 'button';
-    plus.setAttribute('aria-label', `Increase quantity of ${entry.title}`);
-    plus.addEventListener('click', () => {
-      const next = getCart().map((it) => (it.key === entry.key ? { ...it, quantity: (it.quantity || 1) + 1 } : it));
-      if (putCart(next)) {
-        syncCartUi();
-        renderCartDrawer();
-      }
-    });
-
-    qtyRow.append(minus, qtyVal, plus);
-    info.append(qtyRow);
-
-    const removeBtn = createEl('button', '', 'saved-card-remove');
-    removeBtn.type = 'button';
-    removeBtn.setAttribute('aria-label', `Remove ${entry.title} from bag`);
-    removeBtn.append(createTrashSvg());
-    removeBtn.addEventListener('click', () => {
-      const next = getCart().filter((it) => it.key !== entry.key);
-      if (putCart(next)) {
-        syncCartUi();
-        renderCartDrawer();
-      }
-    });
-
-    li.append(thumb, info, removeBtn);
-    ul.append(li);
-  }
-  listWrap.append(ul);
-}
-
-cartDialog?.querySelector('[data-cart-clear]')?.addEventListener('click', () => {
-  if (putCart([])) {
-    syncCartUi();
-    renderCartDrawer();
-  }
-});
-
-document.addEventListener('click', (event) => {
-  const btn = event.target instanceof Element ? event.target.closest('[data-add-to-cart]') : null;
-  if (!btn || btn.disabled) return;
-  const merchBox = btn.closest('[data-merch-box]');
-  const select = merchBox?.querySelector('[data-variant-select]');
-  const variantValue = select ? select.value : '';
-  const variantLabel = select ? (select.dataset.variantLabel || 'Option') : '';
-  const sku = btn.dataset.sku || btn.dataset.title || '';
-  const key = variantValue ? `${sku}::${variantValue}` : sku;
-  const unitPrice = Number(btn.dataset.price) || 0;
-
-  const current = getCart();
-  const existing = current.find((it) => it.key === key);
-  const next = existing
-    ? current.map((it) => (it.key === key ? { ...it, quantity: (it.quantity || 1) + 1 } : it))
-    : [
-        {
-          key,
-          sku,
-          title: btn.dataset.title || 'Science of Gifts Original',
-          unitPrice,
-          formattedPrice: btn.dataset.priceFormatted || '',
-          image: btn.dataset.image || '',
-          url: btn.dataset.url || '',
-          variantLabel,
-          variantValue,
-          quantity: 1,
-        },
-        ...current,
-      ];
-
-  if (putCart(next)) {
-    syncCartUi();
-    if (cartDialog?.open) renderCartDrawer();
-    const labelSpan = btn.querySelector('[data-cart-btn-label]');
-    if (labelSpan) {
-      if (!btn.dataset.originalCartLabel) {
-        btn.dataset.originalCartLabel = labelSpan.textContent;
-      }
-      labelSpan.textContent = variantValue ? `Added (${variantValue}) to bag` : 'Added to bag';
-      btn.dataset.added = 'true';
-      clearTimeout(btn._cartResetTimer);
-      btn._cartResetTimer = setTimeout(() => {
-        labelSpan.textContent = btn.dataset.originalCartLabel;
-        delete btn.dataset.added;
-      }, 1700);
-    }
-  }
-});
-
-window.addEventListener('storage', (event) => {
-  if (event.key === CART_STORAGE_KEY) {
-    syncCartUi();
-    if (cartDialog?.open) renderCartDrawer();
-  }
-});
-
-syncCartUi();
