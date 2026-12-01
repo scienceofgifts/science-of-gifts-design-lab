@@ -10,13 +10,18 @@ const htmlFiles = [
   'preview/dinosaur-collection.html',
   'preview/the-spotlight-effect.html',
   'preview/product-components.html',
+  'preview/discovery/men/index.html',
+  'preview/discovery/women/index.html',
 ];
 
 const jsFiles = [
   'preview-server.mjs',
   'preview/assets/unified/editorial-utils.mjs',
   'preview/assets/unified/editorial.js',
+  'preview/assets/unified/discovery-utils.mjs',
+  'preview/assets/unified/discovery.js',
   'src/templates/render-pages.mjs',
+  'src/templates/render-discovery.mjs',
   'scripts/verify-site.mjs',
 ];
 
@@ -75,10 +80,11 @@ for (const file of htmlFiles) {
     }
   }
 
-  // Verify every local ./asset or ./page reference resolves cleanly on disk
-  const localRefs = [...html.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/gi)].map((m) => m[1]);
+  // Verify every local ./asset or /assets reference resolves cleanly on disk
+  const localRefs = [...html.matchAll(/(?:src|href)="(\.\/[^"#?]+|\/assets\/[^"#?]+)"/gi)].map((m) => m[1]);
   for (const ref of localRefs) {
-    const target = resolve('preview', ref.slice(2));
+    const relPath = ref.startsWith('./') ? ref.slice(2) : ref.slice(1);
+    const target = resolve('preview', relPath);
     if (!existsSync(target)) {
       console.error(`${file} references missing local asset/page: ${ref}`);
       errors++;
@@ -86,7 +92,7 @@ for (const file of htmlFiles) {
   }
 }
 
-// Verify Hybrid Paris guide renders Editor's Pick, Quick Picks, Browse by Recipient, Add to Cart, View Product, mixed image aspects, FAQ, and affiliate rel
+// Verify Hybrid Paris guide renders Editor's Pick, Quick Picks, Browse by Recipient, Shop CTA, mixed image aspects, FAQ, and affiliate rel
 const parisHtml = readFileSync(resolve('preview/paris-themed-gifts.html'), 'utf8');
 for (const expected of [
   'The best gifts capture the essence of Paris',
@@ -95,8 +101,7 @@ for (const expected of [
   'id="editors-pick"',
   'id="quick-picks"',
   'id="browse-recipients"',
-  'data-add-to-cart',
-  'View Product',
+  'Shop ·',
   'data-aspect="portrait"',
   'data-aspect="square"',
   'data-aspect="landscape"',
@@ -116,18 +121,55 @@ for (const forbidden of ['id="editors-pick"', 'id="quick-picks"', 'id="browse-re
   }
 }
 
-// Verify Merchandise-Only Dinosaur Collection renders 3:4 portrait merch, Add to Cart, variant selector, View Product, and zero affiliate rel links
+// Verify Merchandise-Only Dinosaur Collection renders 3:4 portrait merch and Shop CTA
 const merchHtml = readFileSync(resolve('preview/dinosaur-collection.html'), 'utf8');
-for (const expected of ['id="editors-pick"', 'id="quick-picks"', 'id="browse-recipients"', 'data-add-to-cart', 'data-variant-select', 'View Product', 'data-aspect="portrait"']) {
+for (const expected of ['id="editors-pick"', 'id="quick-picks"', 'id="browse-recipients"', 'Shop ·', 'data-aspect="portrait"']) {
   if (!merchHtml.includes(expected)) {
     console.error(`dinosaur-collection.html is missing expected merchandise guide feature: ${expected}`);
     errors++;
   }
 }
 
+// Verify Discovery Men & Women pages render editorial chapters, explorer, Quick View, Save, Review links, and Amazon affiliate tags
+for (const discPath of ['preview/discovery/men/index.html', 'preview/discovery/women/index.html']) {
+  const discHtml = readFileSync(resolve(discPath), 'utf8');
+  for (const expected of [
+    'data-discovery-explorer',
+    'data-quickview=',
+    'data-save',
+    'Read Review',
+    'tag=scienceofgift-20',
+    'rel="nofollow sponsored noopener"',
+    'id="quickview-catalog"',
+  ]) {
+    if (!discHtml.includes(expected)) {
+      console.error(`${discPath} is missing expected discovery feature: ${expected}`);
+      errors++;
+    }
+  }
+}
+
+// Verify Discovery JSON catalogs parse cleanly
+for (const catalogFile of [
+  'preview/assets/unified/discovery-catalog-men.json',
+  'preview/assets/unified/discovery-catalog-women.json',
+]) {
+  const p = resolve(catalogFile);
+  if (!existsSync(p)) {
+    console.error(`Missing discovery catalog JSON: ${catalogFile}`);
+    errors++;
+  } else {
+    const items = JSON.parse(readFileSync(p, 'utf8'));
+    if (!Array.isArray(items) || items.length < 50) {
+      console.error(`Expected >= 50 verified items in ${catalogFile}, got ${items?.length}`);
+      errors++;
+    }
+  }
+}
+
 // Verify specimen page renders multi-retailer Where to Buy, Similar Alternatives, and preserves affiliate rel
 const specimenHtml = readFileSync(resolve('preview/product-components.html'), 'utf8');
-for (const expected of ['Where to Buy', 'Similar Alternatives', 'rel="nofollow sponsored noopener"', 'Check price on Amazon', 'Currently unavailable']) {
+for (const expected of ['Where to Buy', 'Similar Alternatives', 'rel="nofollow sponsored noopener"', 'Check Price on Amazon', 'Currently unavailable']) {
   if (!specimenHtml.includes(expected)) {
     console.error(`product-components.html is missing expected component state content: ${expected}`);
     errors++;

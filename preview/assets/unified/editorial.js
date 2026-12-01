@@ -253,7 +253,7 @@ function renderSavedDrawer() {
       createEl('p', 'Save guides, individual gift picks, or research stories as you browse. Your shortlist stays in this browser.'),
     );
     const browse = createEl('a', 'Explore Gift Guides', 'btn-editorial-primary');
-    browse.href = './index.html#guides';
+    browse.href = document.body.dataset.homeHref || './index.html#guides';
     browse.addEventListener('click', () => closeDialog(savedDialog));
     empty.append(browse);
     listWrap.append(empty);
@@ -306,32 +306,32 @@ function renderSavedDrawer() {
   listWrap.append(ul);
 }
 
-for (const btn of document.querySelectorAll('[data-save]')) {
-  btn.addEventListener('click', () => {
-    const url = btn.dataset.url;
-    const title = btn.dataset.title;
-    if (!url || !title) return;
-    const entries = getSaved();
-    const exists = entries.some((item) => item.url === url);
-    const next = exists
-      ? entries.filter((item) => item.url !== url)
-      : [
-          {
-            url,
-            title,
-            image: btn.dataset.image || '',
-            kind: btn.dataset.kind || 'Saved item',
-            price: btn.dataset.price || '',
-            pageSlug: btn.dataset.pageSlug || document.body.dataset.pageSlug || '',
-          },
-          ...entries,
-        ];
-    if (putSaved(next)) {
-      syncSaveUi();
-      if (savedDialog?.open) renderSavedDrawer();
-    }
-  });
-}
+document.addEventListener('click', (event) => {
+  const btn = event.target instanceof Element ? event.target.closest('[data-save]') : null;
+  if (!btn) return;
+  const url = btn.dataset.url;
+  const title = btn.dataset.title;
+  if (!url || !title) return;
+  const entries = getSaved();
+  const exists = entries.some((item) => item.url === url);
+  const next = exists
+    ? entries.filter((item) => item.url !== url)
+    : [
+        {
+          url,
+          title,
+          image: btn.dataset.image || '',
+          kind: btn.dataset.kind || 'Saved item',
+          price: btn.dataset.price || '',
+          pageSlug: btn.dataset.pageSlug || document.body.dataset.pageSlug || '',
+        },
+        ...entries,
+      ];
+  if (putSaved(next)) {
+    syncSaveUi();
+    if (savedDialog?.open) renderSavedDrawer();
+  }
+});
 
 savedDialog?.querySelector('[data-saved-clear]')?.addEventListener('click', () => {
   confirmingClearAll = !confirmingClearAll;
@@ -391,9 +391,10 @@ async function runSearch() {
       ? `${matches.length} ${matches.length === 1 ? 'result' : 'results'}`
       : `No matches found for "${raw}".`;
 
+    const rootPrefix = document.body.dataset.rootPrefix || '';
     for (const item of matches.slice(0, 20)) {
       const a = createEl('a', '', 'search-result-item');
-      a.href = item.url;
+      a.href = rootPrefix && item.url.startsWith('./') ? `${rootPrefix}${item.url.slice(2)}` : item.url;
       a.addEventListener('click', () => closeDialog(searchDialog));
       const metaLabel = [item.kind, item.guideTitle, item.price].filter(Boolean).join(' · ');
       a.append(
@@ -906,31 +907,17 @@ function renderQuickViewModal(item) {
   const saveLabel = createEl('span', 'Save to shortlist');
   saveLabel.dataset.saveLabel = '';
   saveBtn.append(createBookmarkSvg(), saveLabel);
-  saveBtn.addEventListener('click', () => {
-    const url = saveBtn.dataset.url;
-    const entries = getSaved();
-    const exists = entries.some((entry) => entry.url === url);
-    const next = exists
-      ? entries.filter((entry) => entry.url !== url)
-      : [
-          {
-            url,
-            title: item.title,
-            image: item.imageSrc || '',
-            kind: 'Gift Pick',
-            price: item.savePrice || '',
-            pageSlug: item.pageSlug || document.body.dataset.pageSlug || '',
-          },
-          ...entries,
-        ];
-    if (putSaved(next)) {
-      syncSaveUi();
-      if (savedDialog?.open) renderSavedDrawer();
-    }
-  });
 
-  const jumpLink = createEl('a', 'Read full entry in guide', 'text-link-arrow');
-  jumpLink.href = `#${item.anchorId}`;
+  const jumpLink = createEl(
+    'a',
+    item.reviewLabel || (item.reviewUrl ? 'Read full review in guide' : 'Read full entry in guide'),
+    'text-link-arrow',
+  );
+  jumpLink.href = item.reviewUrl || `#${item.anchorId}`;
+  if (item.reviewIsExternal) {
+    jumpLink.target = '_blank';
+    jumpLink.rel = 'noopener';
+  }
 
   footerBar.append(saveBtn, jumpLink);
   content.append(footerBar);
@@ -940,15 +927,30 @@ function renderQuickViewModal(item) {
   syncSaveUi();
 }
 
-for (const trigger of document.querySelectorAll('[data-quickview]')) {
-  trigger.addEventListener('click', () => {
-    const key = trigger.dataset.quickview;
+document.addEventListener('click', (event) => {
+  const trigger = event.target instanceof Element ? event.target.closest('[data-quickview]') : null;
+  if (!trigger) return;
+  const key = trigger.dataset.quickview;
+  const item = quickviewCatalog[key];
+  if (!item || !quickviewDialog) return;
+  renderQuickViewModal(item);
+  openDialog(quickviewDialog, trigger, quickviewDialog.querySelector('[data-close]'));
+});
+
+window.__sogEditorial = {
+  syncSaveUi,
+  registerQuickViewItems(itemsMap) {
+    if (itemsMap && typeof itemsMap === 'object') {
+      Object.assign(quickviewCatalog, itemsMap);
+    }
+  },
+  openQuickViewByKey(key, opener) {
     const item = quickviewCatalog[key];
     if (!item || !quickviewDialog) return;
     renderQuickViewModal(item);
-    openDialog(quickviewDialog, trigger, quickviewDialog.querySelector('[data-close]'));
-  });
-}
+    openDialog(quickviewDialog, opener || null, quickviewDialog.querySelector('[data-close]'));
+  },
+};
 
 // Polite non-navigating feedback for clearly labeled placeholder schema links on product-components.html
 document.addEventListener('click', (event) => {

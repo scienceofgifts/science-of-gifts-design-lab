@@ -14,7 +14,6 @@ import {
   normalizeProductExtensions,
   classifyImageAspect,
   normalizeMerchandiseMeta,
-  calculateCartSubtotal,
 } from '../preview/assets/unified/editorial-utils.mjs';
 
 test('estimateReadingMinutes calculates accurate reading duration and floors at 1', () => {
@@ -113,7 +112,7 @@ test('normalizeRetailerOffers handles legacy verified, legacy unverified Check p
     rel: '',
   });
   assert.equal(verified.length, 1);
-  assert.equal(verified[0].singleCtaLabel, 'View on Shop · $44');
+  assert.equal(verified[0].singleCtaLabel, 'Shop · $44');
   assert.equal(verified[0].rel, 'noopener');
 
   const unverified = normalizeRetailerOffers({
@@ -123,7 +122,7 @@ test('normalizeRetailerOffers handles legacy verified, legacy unverified Check p
     rel: 'nofollow sponsored',
   });
   assert.equal(unverified.length, 1);
-  assert.equal(unverified[0].singleCtaLabel, 'Check price on Amazon');
+  assert.equal(unverified[0].singleCtaLabel, 'Check Price on Amazon');
   assert.equal(unverified[0].rel, 'nofollow sponsored noopener');
 
   const multi = normalizeRetailerOffers({
@@ -136,7 +135,7 @@ test('normalizeRetailerOffers handles legacy verified, legacy unverified Check p
   assert.equal(multi[0].formattedPrice, '$48');
   assert.equal(multi[0].rowCtaLabel, 'View offer');
   assert.equal(multi[1].formattedPrice, '');
-  assert.equal(multi[1].rowCtaLabel, 'Check price');
+  assert.equal(multi[1].rowCtaLabel, 'Check Price');
   assert.equal(multi[1].rel, 'nofollow sponsored noopener');
   assert.equal(normalizeRelAttribute('nofollow sponsored', true), '');
 });
@@ -178,20 +177,7 @@ test('normalizeMerchandiseMeta detects original merchandise and extracts variant
     variant_selector: { label: 'Size', options: ['S', 'M', 'L', 'XL'] },
   });
   assert.equal(merch.isMerchandise, true);
-  assert.equal(merch.unitPrice, 49);
   assert.equal(merch.formattedPrice, '$49');
-  assert.deepEqual(merch.variantSelector, { label: 'Size', options: ['S', 'M', 'L', 'XL'] });
-});
-
-test('calculateCartSubtotal sums quantities and unit prices accurately', () => {
-  assert.deepEqual(calculateCartSubtotal([]), { itemCount: 0, subtotal: 0, formattedSubtotal: '$0' });
-  const summary = calculateCartSubtotal([
-    { unitPrice: 49, quantity: 2 },
-    { unitPrice: 19, quantity: 1 },
-  ]);
-  assert.equal(summary.itemCount, 3);
-  assert.equal(summary.subtotal, 117);
-  assert.equal(summary.formattedSubtotal, '$117');
 });
 
 

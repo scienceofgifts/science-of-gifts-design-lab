@@ -10,6 +10,7 @@ import {
   classifyImageAspect,
   normalizeMerchandiseMeta,
 } from '../../preview/assets/unified/editorial-utils.mjs';
+import { buildDiscoveryPages } from './render-discovery.mjs';
 
 const imageMetaCache = new Map();
 
@@ -97,6 +98,8 @@ const ICONS = {
 
 const NAV_ITEMS = [
   { key: 'home', label: 'Editions', href: './index.html' },
+  { key: 'discovery-men', label: 'For Men', href: '/discovery/men' },
+  { key: 'discovery-women', label: 'For Women', href: '/discovery/women' },
   { key: 'paris', label: 'Paris Guide', href: './paris-themed-gifts.html' },
   { key: 'mechanics', label: 'Mechanics', href: './gifts-for-mechanics.html' },
   { key: 'dinosaurs', label: 'Dinosaurs', href: './dinosaur-gifts.html' },
@@ -187,6 +190,8 @@ function renderFooter() {
     <div>
       <h3>Explore</h3>
       <ul class="footer-links">
+        <li><a href="/discovery/men">Gifts for Men</a></li>
+        <li><a href="/discovery/women">Gifts for Women</a></li>
         <li><a href="./index.html#guides">Gift Guides</a></li>
         <li><a href="./paris-themed-gifts.html">Paris Lovers Guide</a></li>
         <li><a href="./gifts-for-mechanics.html">Mechanics Guide</a></li>
@@ -1519,4 +1524,8 @@ writeFileSync(
   'utf8',
 );
 
-console.log(`Built 7 editorial pages and search index (${searchIndex.length} entries).`);
+const discoveryStats = buildDiscoveryPages();
+
+console.log(
+  `Built 7 editorial pages, 2 discovery editions (Men: ${discoveryStats.menCount}, Women: ${discoveryStats.womenCount}), and search index (${searchIndex.length} entries).`,
+);

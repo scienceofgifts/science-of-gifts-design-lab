@@ -21,8 +21,27 @@ createServer((request, response) => {
       return;
     }
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-    const file = resolve(root, "." + (pathname === "/" ? "/index.html" : pathname));
-    if (!file.startsWith(resolve(root) + sep) || !statSync(file).isFile()) {
+    const rootResolved = resolve(root);
+    let file = resolve(rootResolved, "." + (pathname === "/" ? "/index.html" : pathname));
+    if (!file.startsWith(rootResolved + sep)) {
+      response.writeHead(404).end();
+      return;
+    }
+    try {
+      if (statSync(file).isDirectory()) {
+        file = resolve(file, "index.html");
+      }
+    } catch {
+      // Check if an index.html exists under a directory without trailing slash or .html fallback
+      const htmlCandidate = file + ".html";
+      try {
+        if (statSync(htmlCandidate).isFile()) file = htmlCandidate;
+      } catch {
+        response.writeHead(404).end();
+        return;
+      }
+    }
+    if (!file.startsWith(rootResolved + sep) || !statSync(file).isFile()) {
       response.writeHead(404).end();
       return;
     }
