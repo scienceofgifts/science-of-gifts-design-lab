@@ -12,6 +12,7 @@ const htmlFiles = [
   'preview/product-components.html',
   'preview/discovery/men/index.html',
   'preview/discovery/women/index.html',
+  'preview/products/artemis-stag-hoodie/index.html',
 ];
 
 const jsFiles = [
@@ -20,8 +21,11 @@ const jsFiles = [
   'preview/assets/unified/editorial.js',
   'preview/assets/unified/discovery-utils.mjs',
   'preview/assets/unified/discovery.js',
+  'preview/assets/unified/product-utils.mjs',
+  'preview/assets/unified/product.js',
   'src/templates/render-pages.mjs',
   'src/templates/render-discovery.mjs',
+  'src/templates/render-product.mjs',
   'scripts/verify-site.mjs',
 ];
 
@@ -185,6 +189,47 @@ if (!existsSync(searchIndexPath)) {
   const index = JSON.parse(readFileSync(searchIndexPath, 'utf8'));
   if (!Array.isArray(index) || index.length < 66) {
     console.error(`Expected >= 66 search index entries, got ${index?.length}`);
+    errors++;
+  }
+}
+
+// Verify Editorial Product Page (Artemis Stag Hoodie) renders all 8 sections, interactive controls, and valid #product-data
+const pdpHtml = readFileSync(resolve('preview/products/artemis-stag-hoodie/index.html'), 'utf8');
+for (const expected of [
+  'Artemis Stag Hoodie',
+  'id="gift-verdict"',
+  'id="design-story"',
+  'id="who-its-for"',
+  'id="product-details"',
+  'id="product-faq"',
+  'id="related-products"',
+  'id="related-guides"',
+  'id="product-lightbox"',
+  'id="size-guide-modal"',
+  'id="studio-cart"',
+  'data-pdp-add',
+  'data-pdp-save',
+  'id="product-data"',
+]) {
+  if (!pdpHtml.includes(expected)) {
+    console.error(`products/artemis-stag-hoodie/index.html is missing expected product feature: ${expected}`);
+    errors++;
+  }
+}
+
+const pdpJsonMatch = pdpHtml.match(/<script type="application\/json" id="product-data">([\s\S]*?)<\/script>/);
+if (!pdpJsonMatch) {
+  console.error('products/artemis-stag-hoodie/index.html is missing #product-data JSON payload.');
+  errors++;
+} else {
+  try {
+    const parsed = JSON.parse(pdpJsonMatch[1]);
+    if (!parsed?.slug || !Array.isArray(parsed.sizes) || parsed.sizes.length < 4) {
+      console.error('products/artemis-stag-hoodie/index.html has incomplete #product-data JSON.');
+      errors++;
+    }
+  } catch (err) {
+    console.error('products/artemis-stag-hoodie/index.html has invalid #product-data JSON:', err.message);
     errors++;
   }
 }

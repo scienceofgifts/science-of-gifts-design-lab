@@ -11,6 +11,7 @@ import {
   normalizeMerchandiseMeta,
 } from '../../preview/assets/unified/editorial-utils.mjs';
 import { buildDiscoveryPages } from './render-discovery.mjs';
+import { buildProductPages } from './render-product.mjs';
 
 const imageMetaCache = new Map();
 
@@ -192,6 +193,7 @@ function renderFooter() {
       <ul class="footer-links">
         <li><a href="/discovery/men">Gifts for Men</a></li>
         <li><a href="/discovery/women">Gifts for Women</a></li>
+        <li><a href="/products/artemis-stag-hoodie">Artemis Stag Hoodie</a></li>
         <li><a href="./index.html#guides">Gift Guides</a></li>
         <li><a href="./paris-themed-gifts.html">Paris Lovers Guide</a></li>
         <li><a href="./gifts-for-mechanics.html">Mechanics Guide</a></li>
@@ -205,6 +207,7 @@ function renderFooter() {
     <div>
       <h3>Official Shop</h3>
       <ul class="footer-links">
+        <li><a href="/products/artemis-stag-hoodie">Artemis Stag Hoodie</a></li>
         <li><a href="https://shop.scienceofgifts.com/pages/history-gifts" rel="noopener">Gifts for History Buffs</a></li>
         <li><a href="https://shop.scienceofgifts.com/pages/greek-mythology-gifts" rel="noopener">Greek Mythology Gifts</a></li>
         <li><a href="https://shop.scienceofgifts.com/pages/civil-war-gifts" rel="noopener">American Civil War Gifts</a></li>
@@ -1442,6 +1445,7 @@ ${renderHeader('home', false)}
         <div class="colophon-item">
           <h3>Recipient-First Curation</h3>
           <p>Every guide pairs natural product presentation with candid editorial commentary on why an object lasts in someone’s routine and who will genuinely use it.</p>
+          <p class="colophon-link-row"><a class="text-link-arrow" href="/products/artemis-stag-hoodie">Explore Original Studio Merchandise: Artemis Stag Hoodie ${ICONS.arrowRight}</a></p>
           <p class="colophon-link-row"><a class="text-link-arrow" href="./product-components.html">Inspect Product Component States ${ICONS.arrowRight}</a></p>
         </div>
       </div>
@@ -1517,7 +1521,20 @@ writeFileSync(
 writeFileSync(resolve('preview/the-spotlight-effect.html'), renderEssayPage(pages['the-spotlight-effect']), 'utf8');
 writeFileSync(resolve('preview/product-components.html'), renderGuidePage(specimenPage, {}, null), 'utf8');
 
+const productPages = buildProductPages();
 const searchIndex = buildSearchIndex({ ...pages, 'dinosaur-collection': dinosaurCollectionPage });
+for (const prod of productPages) {
+  searchIndex.push({
+    title: prod.title,
+    description: prod.subtitle,
+    kind: 'Original Merchandise',
+    retailer: 'Science of Gifts Studio',
+    price: `$${prod.basePrice}`,
+    url: prod.route,
+    image: prod.imageSrc,
+    tags: ['Original Merchandise', 'Greek Mythology', 'Hoodie'],
+  });
+}
 writeFileSync(
   resolve('preview/assets/unified/preview-search-index.json'),
   JSON.stringify(searchIndex, null, 2) + '\n',
@@ -1527,5 +1544,5 @@ writeFileSync(
 const discoveryStats = buildDiscoveryPages();
 
 console.log(
-  `Built 7 editorial pages, 2 discovery editions (Men: ${discoveryStats.menCount}, Women: ${discoveryStats.womenCount}), and search index (${searchIndex.length} entries).`,
+  `Built 7 editorial pages, 2 discovery editions (Men: ${discoveryStats.menCount}, Women: ${discoveryStats.womenCount}), ${productPages.length} product page(s), and search index (${searchIndex.length} entries).`,
 );

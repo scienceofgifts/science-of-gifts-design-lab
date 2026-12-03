@@ -1,0 +1,261 @@
+{
+  "slug": "artemis-stag-hoodie",
+  "route": "/products/artemis-stag-hoodie",
+  "skuPrefix": "SOG-ART",
+  "collectionLabel": "Greek Mythology Studio Collection",
+  "editionMeta": "Science of Gifts Original · Designed In-House",
+  "title": "Artemis Stag Hoodie",
+  "subtitle": "Heavyweight brushed cotton fleece featuring an original woodcut study of Artemis’s sacred stag, crescent moon, and woodland laurel.",
+  "basePrice": 58,
+  "defaultColorId": "forest-pine",
+  "defaultSizeCode": "M",
+  "gallery": [
+    {
+      "id": "forest-front",
+      "sourceFile": "src/assets/images/artemis_hoodie_forest_front_1796257131067.jpg",
+      "src": "/assets/merch/artemis-hoodie-forest-front.jpg",
+      "alt": "Artemis Stag Hoodie in Forest Pine showing the antique-gold woodcut crowned stag, crescent moon, and woodland laurel artwork on the front chest",
+      "caption": "Forest Pine — Full front silhouette in 10 oz heavyweight ring-spun cotton fleece",
+      "viewLabel": "Forest Pine Front"
+    },
+    {
+      "id": "forest-detail",
+      "sourceFile": "src/assets/images/artemis_hoodie_forest_detail_1796257131596.jpg",
+      "src": "/assets/merch/artemis-hoodie-forest-detail.jpg",
+      "alt": "Close-up detail of the antique-gold and ivory botanical woodcut stag and crescent moon print on deep forest green fleece",
+      "caption": "Print & Textile Detail — Matte water-based ink cured into brushed fleece grain",
+      "viewLabel": "Print Detail"
+    },
+    {
+      "id": "charcoal-front",
+      "sourceFile": "src/assets/images/artemis_hoodie_charcoal_front_1796257133275.jpg",
+      "src": "/assets/merch/artemis-hoodie-charcoal-front.jpg",
+      "alt": "Artemis Stag Hoodie in Obsidian Charcoal displaying the antique-gold and cream crowned stag and crescent moon crest",
+      "caption": "Obsidian Charcoal — Washed charcoal fleece paired with antique gold and parchment ink",
+      "viewLabel": "Obsidian Charcoal"
+    },
+    {
+      "id": "editorial-still-life",
+      "sourceFile": "src/assets/images/artemis_hoodie_editorial_flatlay_1796257132642.jpg",
+      "src": "/assets/merch/artemis-hoodie-editorial-flatlay.jpg",
+      "alt": "Folded Artemis Stag Hoodie styled on travertine stone beside a clothbound Classical Greek Mythology book, brass bookmark, and olive sprig",
+      "caption": "Studio Presentation — Folded fleece weight alongside classical mythology editions",
+      "viewLabel": "Editorial View"
+    }
+  ],
+  "colors": [
+    {
+      "id": "forest-pine",
+      "name": "Forest Pine",
+      "swatchHex": "#1E3A2F",
+      "skuPart": "FOR",
+      "galleryIndex": 0,
+      "note": "Deep woodland evergreen with antique-gold and parchment artwork"
+    },
+    {
+      "id": "obsidian-charcoal",
+      "name": "Obsidian Charcoal",
+      "swatchHex": "#26282A",
+      "skuPart": "OBS",
+      "galleryIndex": 2,
+      "note": "Washed slate-black fleece with muted gold and cream linework"
+    }
+  ],
+  "sizes": [
+    { "code": "S", "label": "Small", "price": 58, "chestIn": "20", "lengthIn": "27", "sleeveIn": "33.5" },
+    { "code": "M", "label": "Medium", "price": 58, "chestIn": "22", "lengthIn": "28", "sleeveIn": "34.5" },
+    { "code": "L", "label": "Large", "price": 58, "chestIn": "24", "lengthIn": "29", "sleeveIn": "35.5" },
+    { "code": "XL", "label": "XL", "price": 58, "chestIn": "26", "lengthIn": "30", "sleeveIn": "36.5" },
+    { "code": "2XL", "label": "2XL", "price": 62, "chestIn": "28", "lengthIn": "31", "sleeveIn": "37.5" },
+    { "code": "3XL", "label": "3XL", "price": 64, "chestIn": "30", "lengthIn": "32", "sleeveIn": "38.5" }
+  ],
+  "shippingSummary": [
+    { "label": "Made to order", "detail": "Printed and fulfilled within 2–4 business days via our studio partner." },
+    { "label": "Shipping", "detail": "Tracked standard delivery in 4–7 business days. Complimentary US shipping over $75." },
+    { "label": "Returns & Exchanges", "detail": "Hassle-free 30-day size exchanges and returns on unworn garments." }
+  ],
+  "giftVerdict": {
+    "kicker": "Editorial Gift Verdict",
+    "headline": "A mythology gift that reads like quiet art rather than loud fandom merch.",
+    "summary": "Most Greek mythology apparel leans heavily on literal statue silhouettes or loud textbook typography that stays folded in a drawer. The Artemis Stag Hoodie succeeds because it treats the myth with restraint: from across the room it reads like a classical botanical engraving, and up close it rewards anyone who knows the lore of the Ceryneian Hind, the lunar bow, and the wild woods.",
+    "highlights": [
+      {
+        "label": "Everyday Wearability",
+        "text": "Substantial 10 oz brushed fleece and muted antique-gold linework pair naturally with denim, wool coats, or weekend layers."
+      },
+      {
+        "label": "Quiet Cultural Signal",
+        "text": "Recognizable to classics readers, fantasy lovers, and hikers without shouting a brand name or slogan."
+      },
+      {
+        "label": "Safe Fit to Gift",
+        "text": "A relaxed unisex cut with pre-shrunk ring-spun cotton keeps sizing forgiving when buying for someone else."
+      }
+    ]
+  },
+  "story": {
+    "kicker": "Story Behind the Design",
+    "headline": "Goddess of the Unbroken Woods, the Sacred Stag, and the Crescent Moon",
+    "lead": "Every line in this illustration draws from classical Greek iconography surrounding Artemis—Olympian protector of wild places, twin sister of Apollo, and keeper of the night sky’s silver arc.",
+    "paragraphs": [
+      "In ancient Greek literature, Artemis stood apart from the civic temples and marble plazas of the polis. Worshipped in mountain clearings, cypress groves, and untamed marshes from Arcadia to Ephesus, she represented fiercely guarded autonomy and reverence for the natural order. Rather than depicting the goddess figuratively, our studio chose to evoke her presence through the quiet emblems that classical poets and coin engravers used to invoke her.",
+      "At the center of the composition stands the crowned stag—a tribute to the sacred deer of Artemis, including the legendary golden-horned Ceryneian Hind that drew her chariot and could outrun an arrow in flight. In ancient reliefs, the stag embodies vigilance, swiftness, and the sacred boundary between human settlements and the deep forest.",
+      "Suspended between the tines of the antlers sits a slender waxing crescent moon. From the Hellenistic era onward, Artemis became inseparably linked with lunar light—the cool silver guide for night travelers and solitary wanderers, standing in quiet counterpoint to her twin brother Apollo’s solar laurel. Framing the crest, oak leaves, acorns, and wild laurel sprigs anchor the celestial motif back to the forest floor, rendered in the fine cross-hatched discipline of nineteenth-century natural history woodcuts."
+    ],
+    "motifs": [
+      {
+        "index": "01",
+        "title": "The Sacred Stag",
+        "detail": "Echoes the golden-antlered Ceryneian deer consecrated to Artemis—classical symbol of grace, speed, and untamed wilderness."
+      },
+      {
+        "index": "02",
+        "title": "The Crescent Moon",
+        "detail": "Positioned cleanly between the antlers to mark Artemis’s nocturnal aspect as quiet guardian of moonlit paths."
+      },
+      {
+        "index": "03",
+        "title": "Woodland Laurel & Oak",
+        "detail": "Botanical oak, acorn, and laurel sprays borrowed from classical sanctuary reliefs and botanical copperplate plates."
+      }
+    ]
+  },
+  "whoItsFor": {
+    "kicker": "Recipient & Occasion Guide",
+    "headline": "Who This Hoodie Belongs To",
+    "lead": "Thoughtful gifting works best when an object reflects how someone actually spends their evenings and weekends—not just a surface interest.",
+    "prose": [
+      "This piece resonates most with readers who keep Madeline Miller, Stephen Fry, or Emily Wilson’s Homeric translations on their bedside table, classics majors and history teachers who appreciate understated academic aesthetics, and hikers or nature lovers who feel most grounded beneath deep pines. Because the palette stays anchored in forest evergreen, washed charcoal, and antique gold, it also suits recipients with minimalist wardrobes who rarely wear graphic hoodies.",
+      "It makes a particularly memorable autumn or winter birthday gift, a warm holiday centerpiece, a graduation nod for literature or classics students, or a quiet anniversary pick for a partner who loves mythology and unhurried mornings outdoors."
+    ],
+    "recipientLabels": [
+      "Greek mythology readers",
+      "Classics & literature students",
+      "Woodland hikers & campers",
+      "Dark-academia & botanical art fans",
+      "Introverted book lovers"
+    ],
+    "occasionLabels": [
+      "Autumn & winter birthdays",
+      "Holiday gifting",
+      "University graduation",
+      "Thoughtful everyday upgrade"
+    ]
+  },
+  "details": {
+    "specs": [
+      { "label": "Fabric Blend", "value": "80% ring-spun combed cotton, 20% recycled polyester fleece (100% cotton exterior face for crisp print clarity)" },
+      { "label": "Fabric Weight", "value": "10.0 oz/yd² (340 g/m²) — substantial three-end mid-to-heavyweight fleece" },
+      { "label": "Fit & Silhouette", "value": "Relaxed unisex pullover fit with structured double-lined hood and set-in sleeves" },
+      { "label": "Construction", "value": "Double-needle split-stitch seams, ribbed 1×1 cuffs and waistband, front kangaroo pocket, antique brass-tipped flat drawcords" },
+      { "label": "Print Method", "value": "Direct-to-garment archival matte ink cured for soft hand feel without heavy plastic sheen" },
+      { "label": "Care Instructions", "value": "Machine wash cold inside-out with mild detergent; tumble dry low or lay flat to preserve fleece loft and ink crispness" },
+      { "label": "Fulfillment", "value": "Printed to order in North America & Europe via our certified apparel fulfillment partner to eliminate deadstock waste" }
+    ],
+    "fitNote": "True-to-size relaxed unisex cut. For a clean, tailored drape choose your usual size; for an intentionally oversized fireside fit, size up one size."
+  },
+  "faqs": [
+    {
+      "question": "How does the Artemis Stag Hoodie fit—should I size up when buying it as a gift?",
+      "answer": "It is cut in a relaxed unisex silhouette that fits true to standard US men’s sizing and comfortably roomy on most women. If your recipient prefers a structured everyday fit under a coat, choose their regular size; if they love an oversized reading or cabin hoodie, sizing up by one size creates an easy slouch without feeling boxy."
+    },
+    {
+      "question": "Why is the stag paired with a crescent moon in Greek mythology?",
+      "answer": "Deer were considered sacred to Artemis across ancient Greece—most famously the golden-horned Ceryneian Hind, which belonged to her temple grounds in Arcadia. Over time, Artemis also became closely identified with the moon and nocturnal vigilance, so uniting the crowned stag with a slender crescent moon captures both her woodland and lunar domains in one cohesive emblem."
+    },
+    {
+      "question": "Will the antique-gold illustration crack, peel, or feel stiff on the chest?",
+      "answer": "No. Unlike thick plastisol transfers that sit like a heavy patch on top of the garment, this design is printed with water-based archival inks directly into the 100% combed cotton face yarn. The print breathes with the fabric, stays flexible from the first wear, and develops a subtle, vintage softness over years of cold washes."
+    },
+    {
+      "question": "Why do sizes 2XL and 3XL cost slightly more than Small through XL?",
+      "answer": "Our heavyweight 340 g/m² ring-spun cotton fleece blanks carry higher material and knitting costs in extended sizes (2XL at $62 and 3XL at $64). Rather than inflating the price of every size to hide that difference, we pass only the exact blank-garment differential transparently by size."
+    },
+    {
+      "question": "Can I exchange the size if it doesn’t fit the person I’m gifting it to?",
+      "answer": "Yes. Unworn hoodies can be exchanged for a different size or colorway within 30 days of delivery. When you purchase as a gift, no item prices are printed on the packing slip, making exchanges straightforward for both giver and recipient."
+    },
+    {
+      "question": "How long does made-to-order printing and shipping take before an upcoming occasion?",
+      "answer": "Each hoodie is printed to order in 2–4 business days and typically arrives within 4–7 business days via tracked shipping in the United States. For birthdays or holidays, we recommend ordering at least 10 days ahead to leave comfortable breathing room."
+    }
+  ],
+  "relatedProducts": [
+    {
+      "slug": "athena-owl-cardigan",
+      "title": "Athena Owl Embroidered Cardigan",
+      "collection": "Greek Mythology Studio",
+      "price": 68,
+      "sourceFile": "src/assets/images/athena_owl_cardigan_portrait_1796257139685.jpg",
+      "imageSrc": "/assets/merch/athena-owl-cardigan-portrait.jpg",
+      "imageAlt": "Warm oatmeal waffle-knit cardigan with navy and gold Athena owl crest",
+      "href": "https://shop.scienceofgifts.com/pages/greek-mythology-gifts",
+      "note": "Heavy waffle-knit cotton cardigan with an embroidered owl and olive wreath crest."
+    },
+    {
+      "slug": "apollo-laurel-tote",
+      "title": "Apollo’s Lyre Heavy Canvas Tote",
+      "collection": "Greek Mythology Studio",
+      "price": 32,
+      "sourceFile": "src/assets/images/apollo_laurel_tote_portrait_1796257136082.jpg",
+      "imageSrc": "/assets/merch/apollo-laurel-tote-portrait.jpg",
+      "imageAlt": "Structured natural cotton canvas tote bag printed with Apollo's lyre and laurel wreath",
+      "href": "https://shop.scienceofgifts.com/pages/greek-mythology-gifts",
+      "note": "Structured 14 oz unbleached canvas sized for hardcovers, notebooks, and market runs."
+    },
+    {
+      "slug": "paris-is-always-a-good-idea-hoodie",
+      "title": "Paris is Always a Good Idea Hoodie",
+      "collection": "City & Travel Studio",
+      "price": 57,
+      "imageSrc": "/assets/merch/paris-hoodie-portrait.jpg",
+      "imageAlt": "Science of Gifts Paris is Always a Good Idea Hoodie",
+      "href": "/paris-themed-gifts.html#pick-17",
+      "note": "Painterly archival Parisian illustration on relaxed studio fleece."
+    },
+    {
+      "slug": "dinosaur-themed-knitted-cardigan",
+      "title": "Dinosaur Themed Knitted Cardigan",
+      "collection": "Natural History Studio",
+      "price": 64,
+      "imageSrc": "/assets/merch/dinosaur-cardigan-portrait.jpg",
+      "imageAlt": "Science of Gifts Dinosaur Themed Knitted Cardigan",
+      "href": "/dinosaur-collection.html",
+      "note": "Jacquard-knit natural history cardigan designed for curious readers and collectors."
+    }
+  ],
+  "relatedGuides": [
+    {
+      "kicker": "Editorial Discovery",
+      "title": "Gifts for Women — Salon & Atelier",
+      "description": "Our flagship curated discovery edition spanning literary desks, artisan jewelry, travel monographs, and studio originals.",
+      "href": "/discovery/women",
+      "cta": "Explore Women’s Edition",
+      "isExternal": false
+    },
+    {
+      "kicker": "Editorial Discovery",
+      "title": "Gifts for Men — Chosen for Permanence",
+      "description": "Listening rooms, honest workshop tools, archival books, and enduring studio pieces curated with candid reviews.",
+      "href": "/discovery/men",
+      "cta": "Explore Men’s Edition",
+      "isExternal": false
+    },
+    {
+      "kicker": "Specialist Gift Guide",
+      "title": "The Best Gifts for Paris Lovers",
+      "description": "Twenty-six architectural books, etched glassware, and original Science of Gifts studio pieces for Francophiles.",
+      "href": "/paris-themed-gifts.html",
+      "cta": "Read Paris Guide",
+      "isExternal": false
+    },
+    {
+      "kicker": "Original Collection",
+      "title": "Greek Mythology Gifts Collection",
+      "description": "Explore the broader Science of Gifts mythology atelier—from trident throws to classical art pieces.",
+      "href": "https://shop.scienceofgifts.com/pages/greek-mythology-gifts",
+      "cta": "Browse Mythology Shop",
+      "isExternal": true
+    }
+  ]
+}

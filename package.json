@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node preview-server.mjs",
-    "start": "node preview-server.mjs",
+    "dev": "node src/templates/render-pages.mjs && node preview-server.mjs",
+    "start": "node src/templates/render-pages.mjs && node preview-server.mjs",
     "build": "node src/templates/render-pages.mjs",
     "lint": "node scripts/verify-site.mjs",
-    "test": "node --test tests/editorial-utils.test.mjs"
+    "test": "node --test tests/editorial-utils.test.mjs tests/discovery-utils.test.mjs tests/product-utils.test.mjs"
   }
 }
